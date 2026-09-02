@@ -8,7 +8,7 @@ export default function Testimonials() {
  const reviews = [
   {
     id: 1,
-    name: "Arif Rahman",
+    name: "Tabassum Zaman",
     role: "Client (Web Developer)",
     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
     comment: "Coming to SkillSwap, I got my CSS bug fixed by an expert freelancer within just 2 hours. Top-notch service!",
@@ -16,7 +16,7 @@ export default function Testimonials() {
   },
   {
     id: 2,
-    name: "Nusrat Jahan",
+    name: "Sabika Rahman",
     role: "Freelancer (UI Designer)",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
     comment: "This platform is amazing for earning part-time by doing small micro-tasks. The payment system and security are completely worry-free.",
@@ -24,7 +24,7 @@ export default function Testimonials() {
   },
   {
     id: 3,
-    name: "Siam Ahmed",
+    name: "Saima Suchi",
     role: "Client (Startup Founder)",
     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
     comment: "I found several skilled freelancers at once for my logo design and content writing needs. Budget-friendly and super fast!",
