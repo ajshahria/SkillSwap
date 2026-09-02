@@ -10,7 +10,7 @@ export default function Testimonials() {
     id: 1,
     name: "Tabassum Zaman",
     role: "Client (Web Developer)",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
     comment: "Coming to SkillSwap, I got my CSS bug fixed by an expert freelancer within just 2 hours. Top-notch service!",
     rating: 5
   },
@@ -26,7 +26,7 @@ export default function Testimonials() {
     id: 3,
     name: "Saima Suchi",
     role: "Client (Startup Founder)",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&auto=format&fit=crop&q=80",
     comment: "I found several skilled freelancers at once for my logo design and content writing needs. Budget-friendly and super fast!",
     rating: 4
   }
