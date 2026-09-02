@@ -7,19 +7,20 @@ import { toast } from "react-toastify";
 
 
 export default function GoogleSignInButton() {
-  const enabled = process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true";
-  const handleGoogleSignIn = async() => {
-        if (!enabled) {
-          toast.info("Google sign-in will be available after OAuth credentials are configured.");
-          return;
-        }
-        const data = await authClient.signIn.social({
-          provider: "google",
-          callbackURL: "/"
-        })
-        if (data) {
-          toast.success("  Signing in...")
-        }
+  const handleGoogleSignIn = async () => {
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+        errorCallbackURL: "/auth/login",
+      });
+
+      if (error) {
+        toast.error(error.message || "Unable to continue with Google.");
+      }
+    } catch {
+      toast.error("Unable to continue with Google. Please try again.");
+    }
   };
 
   return (
@@ -28,11 +29,10 @@ export default function GoogleSignInButton() {
       variant="bordered"
       onPress={handleGoogleSignIn}
       className="h-12 border-rose-200 hover:bg-rose-50"
-      isDisabled={!enabled}
     >
       <div className="flex items-center gap-3">
         <FaGoogle size={20} />
-        <span>{enabled ? "Continue with Google" : "Google sign-in not configured"}</span>
+        <span>Continue with Google</span>
       </div>
     </Button>
   );
