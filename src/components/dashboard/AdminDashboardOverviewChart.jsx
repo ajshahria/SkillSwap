@@ -13,8 +13,8 @@ import {
 
 const COLORS = {
   Users: "#0f172a",
-  Tasks: "#92400e",
-  Revenue: "#15803d",
+  Tasks: "#0f766e",
+  Revenue: "#c2412d",
   Active: "#0369a1",
 };
 

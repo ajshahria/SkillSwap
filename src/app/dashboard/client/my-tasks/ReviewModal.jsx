@@ -37,7 +37,7 @@ export default function ReviewModal({
 
   return (
     <Modal>
-      <Button size="sm" style={{ background: "#15803d", color: "#fff" }}>
+      <Button size="sm" style={{ background: "#c2412d", color: "#fff" }}>
         Review
       </Button>
 
@@ -75,7 +75,7 @@ export default function ReviewModal({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-medium truncate"
-                      style={{ color: "#15803d" }}
+                      style={{ color: "#c2412d" }}
                     >
                       <span className="text-gray-400">Deliverable:</span>
 
@@ -138,7 +138,7 @@ export default function ReviewModal({
                   isDisabled={!rating || !comment || loading}
                   isLoading={loading}
                   onPress={handleSubmit}
-                  style={{ background: "#15803d", color: "#fff" }}
+                  style={{ background: "#c2412d", color: "#fff" }}
                 >
                   Submit Review
                 </Button>

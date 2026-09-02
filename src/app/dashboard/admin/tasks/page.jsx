@@ -23,7 +23,7 @@ export default async function Page({ searchParams }) {
           View and manage all platform tasks. Admin can delete tasks that violate rules.
         </p>
 
-        <p className="font-semibold text-right text-xs text-[#92400e]  bg-green-100 border-2 rounded-2xl p-2">
+        <p className="font-semibold text-right text-xs text-[#0f766e]  bg-rose-100 border-2 rounded-2xl p-2">
           Total {data.total} task
         </p>
       </div>

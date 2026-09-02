@@ -39,7 +39,7 @@ export default function EditProfileModal({ userData }) {
     <Modal>
       <Button
         className="w-full font-semibold"
-        style={{ background: "#15803d", color: "#fff" }}
+        style={{ background: "#c2412d", color: "#fff" }}
       >
         <PencilLine size={15} />
         Edit Profile
@@ -113,7 +113,7 @@ export default function EditProfileModal({ userData }) {
                   <Button
                     type="submit"
                     isLoading={loading}
-                    style={{ background: "#15803d", color: "#fff" }}
+                    style={{ background: "#c2412d", color: "#fff" }}
                   >
                     Save Changes
                   </Button>

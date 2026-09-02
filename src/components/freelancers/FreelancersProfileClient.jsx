@@ -14,14 +14,14 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
   });
 
   return (
-    <main className="min-h-screen py-10 px-4 " style={{ background: "#f8faf8" }}>
+    <main className="min-h-screen py-10 px-4 " style={{ background: "#faf8f5" }}>
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
 
         {/* Back */}
         <button
           onClick={() => router.back()}
           className="flex items-center gap-1 text-sm w-fit"
-          style={{ color: "#15803d" }}
+          style={{ color: "#c2412d" }}
         >
           <ArrowLeft size={16} />
           Back
@@ -29,13 +29,13 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
 
         {/* Profile Hero Card */}
         <div
-          className="rounded-2xl border border-green-100 overflow-hidden"
+          className="rounded-2xl border border-rose-100 overflow-hidden"
           style={{ background: "#fff" }}
         >
           {/* Banner */}
           <div
             className="h-32 w-full"
-            style={{ background: "linear-gradient(135deg, #15803d, #bbf7d0)" }}
+            style={{ background: "linear-gradient(135deg, #c2412d, #f5c2b8)" }}
           />
 
           {/* Avatar + Info */}
@@ -51,7 +51,7 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
               <div className="flex items-center gap-2 pb-1">
                 <span
                   className="text-xs font-semibold px-3 py-1 rounded-full"
-                  style={{ background: "#dcfce7", color: "#15803d" }}
+                  style={{ background: "#fde8e4", color: "#c2412d" }}
                 >
                   Freelancer
                 </span>
@@ -71,7 +71,7 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
                 {freelancer.name}
               </h1>
               {freelancer.title && (
-                <p className="text-sm font-medium mt-0.5" style={{ color: "#15803d" }}>
+                <p className="text-sm font-medium mt-0.5" style={{ color: "#c2412d" }}>
                   {freelancer.title}
                 </p>
               )}
@@ -93,10 +93,10 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
         {/* Bio */}
         {freelancer.bio && (
           <div
-            className="rounded-2xl border border-green-100 p-6"
+            className="rounded-2xl border border-rose-100 p-6"
             style={{ background: "#fff" }}
           >
-            <h2 className="font-semibold mb-3" style={{ color: "#92400e" }}>
+            <h2 className="font-semibold mb-3" style={{ color: "#0f766e" }}>
               About
             </h2>
             <p className="text-sm text-gray-600 leading-relaxed">{freelancer.bio}</p>
@@ -106,12 +106,12 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
         {/* Skills */}
         {freelancer.skills?.length > 0 && (
           <div
-            className="rounded-2xl border border-green-100 p-6"
+            className="rounded-2xl border border-rose-100 p-6"
             style={{ background: "#fff" }}
           >
             <h2
               className="font-semibold mb-4 flex items-center gap-2"
-              style={{ color: "#92400e" }}
+              style={{ color: "#0f766e" }}
             >
               <Briefcase size={16} />
               Skills
@@ -121,7 +121,7 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
                 <Chip
                   key={skill}
                   size="sm"
-                  style={{ background: "#dcfce7", color: "#15803d" }}
+                  style={{ background: "#fde8e4", color: "#c2412d" }}
                 >
                   {skill}
                 </Chip>
@@ -132,8 +132,8 @@ export default function FreelancerProfileClient( { freelancer, reviews  }) {
 
         {/* reveiws */}
         {reviews?.length > 0 && (
-  <div className="rounded-2xl border border-green-100 p-6" style={{ background: "#fff" }}>
-    <h2 className="font-semibold mb-4 flex items-center gap-2" style={{ color: "#92400e" }}>
+  <div className="rounded-2xl border border-rose-100 p-6" style={{ background: "#fff" }}>
+    <h2 className="font-semibold mb-4 flex items-center gap-2" style={{ color: "#0f766e" }}>
       Reviews ({reviews.length})
     </h2>
     <div className="flex flex-col gap-4">

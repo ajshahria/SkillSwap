@@ -53,12 +53,12 @@ const getProposalForTask = (taskId) =>
       
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10 pb-6 border-b border-neutral-200">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-green-900">Task Management</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-rose-900">Task Management</h1>
           <p className="text-sm text-neutral-500 mt-1">Monitor metrics, track hiring status, and check active deliverables.</p>
         </div>
         {/* <div className="flex gap-3">
           <button className="text-xs font-semibold bg-white border border-neutral-200 text-neutral-700 px-4 py-2.5 rounded-xl shadow-sm hover:bg-neutral-50 transition">Export History</button>
-          <button className="text-xs font-semibold bg-green-950 text-white px-4 py-2.5 rounded-xl shadow-sm hover:bg-neutral-800 transition">+ Post New Task</button>
+          <button className="text-xs font-semibold bg-rose-950 text-white px-4 py-2.5 rounded-xl shadow-sm hover:bg-neutral-800 transition">+ Post New Task</button>
         </div> */}
       </div>
 
@@ -67,7 +67,7 @@ const getProposalForTask = (taskId) =>
   {[
     { label: "Total Posted", value: `${totalTasks} Tasks`, color: "#0f172a" },
     { label: "Active Progress", value: `${inProgressTasks} Running`, color: "#FFBF00" },
-    { label: "Total Investment", value: `$${totalBudget}`, color: "#15803d" },
+    { label: "Total Investment", value: `$${totalBudget}`, color: "#c2412d" },
   ].map((stat) => (
     <div
       key={stat.label}
@@ -108,7 +108,7 @@ const getProposalForTask = (taskId) =>
                     <Table.Row key={task?._id} className="hover:bg-neutral-50/50 transition-colors">
                       <Table.Cell isRowHeader>
                         <div className="flex flex-col">
-                          <span className="font-semibold text-green-950 text-base">{task.title}</span>
+                          <span className="font-semibold text-rose-950 text-base">{task.title}</span>
                           <span className="text-xs text-neutral-400 mt-0.5">ID: {task._id?.substring(0, 8)}...</span>
                         </div>
                       </Table.Cell>
@@ -117,7 +117,7 @@ const getProposalForTask = (taskId) =>
                         <Chip size="sm" variant="dot" color="default" className="border-neutral-200 text-neutral-600 font-medium">{task.category || "General"}</Chip>
                       </Table.Cell>
                       
-                      <Table.Cell><span className="font-bold text-green-900">${task.budget}</span></Table.Cell>
+                      <Table.Cell><span className="font-bold text-rose-900">${task.budget}</span></Table.Cell>
                       
                       <Table.Cell>
                         <div className="flex flex-col text-xs gap-0.5">
@@ -141,7 +141,7 @@ const getProposalForTask = (taskId) =>
                           {/* details */}
                           <Link 
                             href={`/tasks/${task._id}`}
-                            className="text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-[#92400e] px-3 py-1.5 rounded-xl transition"
+                            className="text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-[#0f766e] px-3 py-1.5 rounded-xl transition"
                           >
                             Details
                           </Link>

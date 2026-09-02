@@ -29,13 +29,13 @@ export default async function Success({ searchParams }) {
 
     const result = await createSubscription(subsInfo)
     return (
-      <section className="min-h-screen bg-[#f8faf8] flex items-center justify-center px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full text-center bg-white p-8 rounded-xl shadow-sm border border-[#dcfce7]">
+      <section className="min-h-screen bg-[#faf8f5] flex items-center justify-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-md w-full text-center bg-white p-8 rounded-xl shadow-sm border border-[#fde8e4]">
           
           {/* Success Icon */}
-          <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-[#dcfce7] mb-6">
+          <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-[#fde8e4] mb-6">
             <svg 
-              className="h-6 w-6 text-[#15803d]" 
+              className="h-6 w-6 text-[#c2412d]"
               fill="none" 
               viewBox="0 0 24 24" 
               stroke="currentColor" 
@@ -59,7 +59,7 @@ export default async function Success({ searchParams }) {
           {/* Support Info */}
           <p className="text-xs text-[#64748b] mb-6">
             If you have any questions, please contact our support at{' '}
-            <a href="mailto:support@skillswap.com" className="text-[#15803d] hover:underline font-medium">
+            <a href="mailto:support@skillswap.com" className="text-[#c2412d] hover:underline font-medium">
               support@skillswap.com
             </a>
           </p>
@@ -68,7 +68,7 @@ export default async function Success({ searchParams }) {
           <div className="flex flex-col gap-2">
             <Link
               href="/dashboard/freelancer"
-              className="w-full inline-flex items-center justify-center px-4 py-2.5 border border-transparent text-sm font-medium rounded-md text-white bg-[#15803d] hover:bg-[#14532d] transition-colors duration-200"
+              className="w-full inline-flex items-center justify-center px-4 py-2.5 border border-transparent text-sm font-medium rounded-md text-white bg-[#c2412d] hover:bg-[#172554] transition-colors duration-200"
             >
               Go to Dashboard
             </Link>

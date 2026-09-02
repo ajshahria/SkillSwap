@@ -9,10 +9,10 @@ import { ArrowRight } from "lucide-react";
 const FreelancerCard = ({ freelancer }) => {
   return (
     <Link href={`/freelancers/${encodeURIComponent(freelancer.email)}`} className="group block">
-      <Card className="relative overflow-hidden rounded-3xl border border-green-100 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-green-300 hover:shadow-2xl">
+      <Card className="relative overflow-hidden rounded-3xl border border-rose-100 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-rose-300 hover:shadow-2xl">
 
         
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-r from-green-100 via-emerald-50 to-green-50" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-r from-rose-100 via-emerald-50 to-rose-50" />
 
         {/* Content */}
         <div className="relative flex flex-col items-center">
@@ -32,7 +32,7 @@ const FreelancerCard = ({ freelancer }) => {
           </Avatar>
 
           {/* Name */}
-          <h3 className="mt-5 text-xl font-extrabold text-[#0f1a0f] text-center">
+          <h3 className="mt-5 text-xl font-extrabold text-[#111827] text-center">
             {freelancer.name}
           </h3>
 
@@ -48,7 +48,7 @@ const FreelancerCard = ({ freelancer }) => {
                 key={skill}
                 size="sm"
                 variant="flat"
-                className="bg-green-100 text-green-800 font-semibold"
+                className="bg-rose-100 text-rose-800 font-semibold"
               >
                 {skill}
               </Chip>
@@ -68,7 +68,7 @@ const FreelancerCard = ({ freelancer }) => {
               </p>
             </div> */}
 
-            <div className="flex items-center gap-2 font-semibold text-green-700 transition-all group-hover:gap-3">
+            <div className="flex items-center gap-2 font-semibold text-rose-700 transition-all group-hover:gap-3">
               View Profile
               <ArrowRight
                 size={18}

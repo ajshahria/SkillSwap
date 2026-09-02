@@ -71,10 +71,10 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
       {/* Filter Panel */}
       <div
         className="rounded-2xl border p-5 mb-6 space-y-4"
-        style={{ borderColor: "#bbf7d0", background: "#fff" }}
+        style={{ borderColor: "#f5c2b8", background: "#fff" }}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-medium" style={{ color: "#15803d" }}>
+          <div className="flex items-center gap-2 text-sm font-medium" style={{ color: "#c2412d" }}>
             <SlidersHorizontal size={15} />
             Filter Tasks
           </div>
@@ -82,7 +82,7 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
             <button
               onClick={handleReset}
               className="text-xs transition-colors"
-              style={{ color: "#15803d" }}
+              style={{ color: "#c2412d" }}
             >
               Reset all
             </button>
@@ -97,7 +97,7 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
             value={filters.search}
             onChange={(e) => handleFilterChange("search", e.target.value)}
             className="border rounded-xl px-4 py-2 text-sm outline-none w-full sm:w-56"
-            style={{ borderColor: "#bbf7d0", color: "#14532d" }}
+            style={{ borderColor: "#f5c2b8", color: "#172554" }}
           />
 
           {/* Category */}
@@ -105,7 +105,7 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
             value={filters.category}
             onChange={(e) => handleFilterChange("category", e.target.value)}
             className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#bbf7d0", color: filters.category ? "#14532d" : "#9ca3af" }}
+            style={{ borderColor: "#f5c2b8", color: filters.category ? "#172554" : "#9ca3af" }}
           >
             <option value="">All Categories</option>
             {CATEGORIES.map((c) => (
@@ -118,7 +118,7 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
             value={filters.status}
             onChange={(e) => handleFilterChange("status", e.target.value)}
             className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#bbf7d0", color: filters.status ? "#14532d" : "#9ca3af" }}
+            style={{ borderColor: "#f5c2b8", color: filters.status ? "#172554" : "#9ca3af" }}
           >
             <option value="">All Status</option>
             {STATUSES.map((s) => (
@@ -131,7 +131,7 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
             value={filters.budget}
             onChange={(e) => handleFilterChange("budget", e.target.value)}
             className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#bbf7d0", color: filters.budget ? "#14532d" : "#9ca3af" }}
+            style={{ borderColor: "#f5c2b8", color: filters.budget ? "#172554" : "#9ca3af" }}
           >
             <option value="">Any Budget</option>
             {BUDGET_RANGES.map((b) => (
@@ -151,11 +151,11 @@ export default function TaskListingContainer({ tasks = [], total = 0, initialFil
         <div className="flex flex-col items-center justify-center py-24 text-center">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-            style={{ background: "#dcfce7" }}
+            style={{ background: "#fde8e4" }}
           >
-            <Briefcase size={28} style={{ color: "#15803d" }} />
+            <Briefcase size={28} style={{ color: "#c2412d" }} />
           </div>
-          <h2 className="font-semibold text-lg mb-2" style={{ color: "#14532d" }}>
+          <h2 className="font-semibold text-lg mb-2" style={{ color: "#172554" }}>
             No tasks found
           </h2>
           <p className="text-sm text-gray-400">Try adjusting your filters.</p>

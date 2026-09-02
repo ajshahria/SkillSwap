@@ -37,7 +37,7 @@ export default async function OpenTasksPage() {
                        <div className="text-center mt-2">
                                 <Link
                                   href="/tasks"
-                                  className="inline-flex items-center justify-center px-6 py-3 border border-[#0f172a] text-base font-medium rounded-md text-[#92400e] bg-transparent hover:bg-[#15803d] hover:border-none hover:text-white transition-colors duration-200"
+                                  className="inline-flex items-center justify-center px-6 py-3 border border-[#0f172a] text-base font-medium rounded-md text-[#0f766e] bg-transparent hover:bg-[#c2412d] hover:border-none hover:text-white transition-colors duration-200"
                                 >
                                   Browse All Tasks &rarr;
                                 </Link>

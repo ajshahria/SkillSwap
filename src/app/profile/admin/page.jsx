@@ -20,7 +20,7 @@ export default async function AdminProfile() {
   const firstLetter = adminData.name ? adminData.name.charAt(0).toUpperCase() : "A";
 
   return (
-    <main className="min-h-screen bg-[#f8faf8] py-10 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#faf8f5] py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
         
         {/* Main Profile Card */}

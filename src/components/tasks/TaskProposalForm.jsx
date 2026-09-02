@@ -68,7 +68,7 @@ export default function TaskProposalForm({
 
       {/* Proposed Budget */}
       <div className="space-y-1.5">
-        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#92400e" }}>
+        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#0f766e" }}>
           <DollarSign size={14} /> Proposed Budget (USD)
         </label>
         <input
@@ -78,15 +78,15 @@ export default function TaskProposalForm({
           value={form.proposedBudget}
           onChange={(e) => handleChange("proposedBudget", e.target.value)}
           className="w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition-all"
-          style={{ borderColor: "#dcfce7", background: "#f8faf8", color: "#14532d" }}
-          onFocus={(e) => (e.target.style.borderColor = "#86efac")}
-          onBlur={(e) => (e.target.style.borderColor = "#dcfce7")}
+          style={{ borderColor: "#fde8e4", background: "#faf8f5", color: "#172554" }}
+          onFocus={(e) => (e.target.style.borderColor = "#e89a8d")}
+          onBlur={(e) => (e.target.style.borderColor = "#fde8e4")}
         />
       </div>
 
       {/* Estimated Days */}
       <div className="space-y-1.5">
-        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#92400e" }}>
+        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#0f766e" }}>
           <Clock size={14} /> Estimated Days to Complete
         </label>
         <input
@@ -96,15 +96,15 @@ export default function TaskProposalForm({
           value={form.estimatedDays}
           onChange={(e) => handleChange("estimatedDays", e.target.value)}
           className="w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition-all"
-          style={{ borderColor: "#dcfce7", background: "#f8faf8", color: "#14532d" }}
-          onFocus={(e) => (e.target.style.borderColor = "#86efac")}
-          onBlur={(e) => (e.target.style.borderColor = "#dcfce7")}
+          style={{ borderColor: "#fde8e4", background: "#faf8f5", color: "#172554" }}
+          onFocus={(e) => (e.target.style.borderColor = "#e89a8d")}
+          onBlur={(e) => (e.target.style.borderColor = "#fde8e4")}
         />
       </div>
 
       {/* Cover Note */}
       <div className="space-y-1.5">
-        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#92400e" }}>
+        <label className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "#0f766e" }}>
           <FileText size={14} /> Cover Note
         </label>
         <textarea
@@ -113,9 +113,9 @@ export default function TaskProposalForm({
           value={form.coverNote}
           onChange={(e) => handleChange("coverNote", e.target.value)}
           className="w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition-all resize-none"
-          style={{ borderColor: "#dcfce7", background: "#f8faf8", color: "#14532d" }}
-          onFocus={(e) => (e.target.style.borderColor = "#86efac")}
-          onBlur={(e) => (e.target.style.borderColor = "#dcfce7")}
+          style={{ borderColor: "#fde8e4", background: "#faf8f5", color: "#172554" }}
+          onFocus={(e) => (e.target.style.borderColor = "#e89a8d")}
+          onBlur={(e) => (e.target.style.borderColor = "#fde8e4")}
         />
         <p className="text-xs" style={{ color: "#9ca3af" }}>{form.coverNote.length}/500 characters</p>
       </div>
@@ -124,7 +124,7 @@ export default function TaskProposalForm({
         type="submit"
         isLoading={loading}
         className="w-full rounded-xl py-3 text-sm font-semibold text-white"
-        style={{ background: "#15803d" }}
+        style={{ background: "#c2412d" }}
       >
         {!loading && <Send size={15} className="mr-2" />}
         Submit Proposal

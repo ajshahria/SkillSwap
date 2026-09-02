@@ -33,7 +33,7 @@ export default async function ManageProposalsPage() {
   {[
     { label: "Total", value: total, color: "#0f172a" },
     { label: "Pending", value: pending, color: "#FFBF00" },
-    { label: "Accepted", value: accepted, color: "#15803d" },
+    { label: "Accepted", value: accepted, color: "#c2412d" },
     { label: "Rejected", value: rejected, color: "#D10000" },
   ].map((stat) => (
     <div

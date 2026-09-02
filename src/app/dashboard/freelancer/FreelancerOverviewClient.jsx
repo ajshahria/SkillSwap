@@ -5,7 +5,7 @@ import { PieChart, Pie, Tooltip, Legend, ResponsiveContainer, Cell } from "recha
 
 const COLORS = {
   Pending: "#FFBF00",
-  Accepted: "#15803d",
+  Accepted: "#c2412d",
   Rejected: "#D10000",
   Completed: "#0369a1",
 };
@@ -42,7 +42,7 @@ export default function FreelancerOverviewClient({ stats, name }) {
         {[
           { label: "Total Proposals", value: total, color: "#0f172a" },
           { label: "Pending", value: pending, color: "#FFBF00" },
-          { label: "Accepted", value: accepted, color: "#15803d" },
+          { label: "Accepted", value: accepted, color: "#c2412d" },
           { label: "Total Earnings", value: `$${totalEarnings}`, color: "#0369a1" },
         ].map((stat) => (
           <div

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const STATUS_COLOR = {
-  open: { bg: "#dcfce7", text: "#15803d" },
+  open: { bg: "#fde8e4", text: "#c2412d" },
   "In Progress": { bg: "#fef9c3", text: "#854d0e" },
   Completed: { bg: "#e0f2fe", text: "#0369a1" },
 };
@@ -43,28 +43,28 @@ export default function TaskDetailsClient({ task }) {
   });
 
   return (
-    <main className="min-h-screen py-10 px-4 " style={{ background: "#f8faf8" }}>
+    <main className="min-h-screen py-10 px-4 " style={{ background: "#faf8f5" }}>
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
 
         {/* Back */}
         <button
           onClick={() => router.back()}
           className="flex items-center gap-1 text-sm w-fit"
-          style={{ color: "#15803d" }}
+          style={{ color: "#c2412d" }}
         >
           <ArrowLeft size={16} />
           Back to Tasks
         </button>
 
         {/* Header */}
-        <div className="rounded-2xl border border-green-100 p-6" style={{ background: "#fff" }}>
+        <div className="rounded-2xl border border-rose-100 p-6" style={{ background: "#fff" }}>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-3">
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center"
-                style={{ background: "#dcfce7" }}
+                style={{ background: "#fde8e4" }}
               >
-                <CategoryIcon size={22} style={{ color: "#15803d" }} />
+                <CategoryIcon size={22} style={{ color: "#c2412d" }} />
               </div>
               <div>
                 <p className="text-xs text-gray-400">{task.category}</p>
@@ -83,8 +83,8 @@ export default function TaskDetailsClient({ task }) {
 
           <div className="flex flex-wrap gap-5 mt-5 text-sm text-gray-500">
             <span className="flex items-center gap-1">
-              <DollarSign size={14} style={{ color: "#92400e" }} />
-              <span className="font-semibold" style={{ color: "#92400e" }}>{task.budget}</span>
+              <DollarSign size={14} style={{ color: "#0f766e" }} />
+              <span className="font-semibold" style={{ color: "#0f766e" }}>{task.budget}</span>
             </span>
             <span className="flex items-center gap-1.5">
               <Calendar size={14} /> Deadline: {deadline}
@@ -96,16 +96,16 @@ export default function TaskDetailsClient({ task }) {
         </div>
 
         {/* Description */}
-        <div className="rounded-2xl border border-green-100 p-6" style={{ background: "#fff" }}>
-          <h2 className="font-semibold mb-3" style={{ color: "#14532d" }}>Task Description</h2>
+        <div className="rounded-2xl border border-rose-100 p-6" style={{ background: "#fff" }}>
+          <h2 className="font-semibold mb-3" style={{ color: "#172554" }}>Task Description</h2>
           <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
             {task.description}
           </p>
         </div>
 
         {/* Client Info */}
-        <div className="rounded-2xl border border-green-100 p-6" style={{ background: "#f8fafc" }}>
-          <h2 className="font-semibold mb-4" style={{ color: "#14532d" }}>Client Info</h2>
+        <div className="rounded-2xl border border-rose-100 p-6" style={{ background: "#f8fafc" }}>
+          <h2 className="font-semibold mb-4" style={{ color: "#172554" }}>Client Info</h2>
           <div className="flex items-center gap-4">
             {task.clientImage ? (
               <Image
@@ -118,13 +118,13 @@ export default function TaskDetailsClient({ task }) {
             ) : (
               <div
                 className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
-                style={{ background: "#15803d" }}
+                style={{ background: "#c2412d" }}
               >
                 {task.clientName?.[0]}
               </div>
             )}
             <div className="flex flex-col gap-1">
-              <span className="flex items-center gap-1.5 text-sm font-medium" style={{ color: "#92400e" }}>
+              <span className="flex items-center gap-1.5 text-sm font-medium" style={{ color: "#0f766e" }}>
                 <User size={14} /> {task.clientName}
               </span>
               <span className="flex items-center gap-1.5 text-xs text-gray-400">
@@ -136,7 +136,7 @@ export default function TaskDetailsClient({ task }) {
 
         {/* Proposal CTA */}
         <div
-          className="rounded-2xl border border-green-100 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          className="rounded-2xl border border-rose-100 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           style={{ background: "#fff" }}
         >
           <div>
@@ -153,7 +153,7 @@ export default function TaskDetailsClient({ task }) {
           <Button
             isDisabled={!canPropose}
             onPress={() => router.push(`/tasks/${task._id}/proposal`)}
-            style={canPropose ? { background: "#15803d", color: "#fff" } : {}}
+            style={canPropose ? { background: "#c2412d", color: "#fff" } : {}}
           >
           <ArrowBigRight />  Proposal 
           </Button>

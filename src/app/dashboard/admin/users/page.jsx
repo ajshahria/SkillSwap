@@ -27,8 +27,8 @@ export default async function ManageUsersPage() {
       title: "Total Users",
       value: totalUsers,
       icon: Users,
-      bg: "bg-green-100",
-      color: "text-green-700",
+      bg: "bg-rose-100",
+      color: "text-rose-700",
     },
     {
       title: "Clients",
@@ -57,7 +57,7 @@ export default async function ManageUsersPage() {
     <section className="space-y-8 p-4">
 
       <div>
-        <h1 className="text-3xl font-bold text-[#0f1a0f]">
+        <h1 className="text-3xl font-bold text-[#111827]">
           Manage Users
         </h1>
 
@@ -71,7 +71,7 @@ export default async function ManageUsersPage() {
         {stats.map((item) => (
           <div
             key={item.title}
-            className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-rose-100 bg-white p-6 shadow-sm"
           >
             <div
               className={`flex h-12 w-12 items-center justify-center rounded-xl ${item.bg}`}

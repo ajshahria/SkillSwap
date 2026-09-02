@@ -16,13 +16,13 @@ const FreelancersPage = async () => {
   return (
     <section className="bg-white">
       {/* Hero */}
-      <div className="border-b border-green-100 bg-gradient-to-br from-green-50 via-white to-emerald-50">
+      <div className="border-b border-rose-100 bg-gradient-to-br from-rose-50 via-white to-emerald-50">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center">
-          <span className="inline-flex gap-3 items-center rounded-full border border-green-200 bg-green-100 px-4 py-1 text-sm font-semibold text-green-700">
+          <span className="inline-flex gap-3 items-center rounded-full border border-rose-200 bg-rose-100 px-4 py-1 text-sm font-semibold text-rose-700">
             <Target/> Hire Skilled Freelancers
           </span>
 
-          <h1 className="mt-6 text-4xl font-black tracking-tight text-[#0f1a0f] md:text-6xl">
+          <h1 className="mt-6 text-4xl font-black tracking-tight text-[#111827] md:text-6xl">
             Find the Perfect Freelancer
           </h1>
 
@@ -38,7 +38,7 @@ const FreelancersPage = async () => {
       <div className="mx-auto max-w-7xl px-5 py-14">
         <div className="mb-10 flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-black text-[#0f1a0f]">
+            <h2 className="text-3xl font-black text-[#111827]">
               Available Freelancers
             </h2>
 

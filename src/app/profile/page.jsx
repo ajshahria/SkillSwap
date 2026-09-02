@@ -41,7 +41,7 @@ export default async function ProfilePage() {
               {userData.name}
             </h1>
             {isFreelancer && userData.title && (
-              <p className="text-sm font-medium" style={{ color: "#15803d" }}>
+              <p className="text-sm font-medium" style={{ color: "#c2412d" }}>
                 {userData.title}
               </p>
             )}
@@ -54,7 +54,7 @@ export default async function ProfilePage() {
           </div>
 
           {isFreelancer && userData.plan && (
-            <Chip size="sm" style={{ background: "#fef3c7", color: "#92400e" }}>
+            <Chip size="sm" style={{ background: "#fef3c7", color: "#0f766e" }}>
               {userData.plan.replaceAll("_", " ").toUpperCase()}
             </Chip>
           )}
@@ -84,7 +84,7 @@ export default async function ProfilePage() {
                 {userData.hourlyRate && (
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center p-3.5 bg-neutral-50 rounded-xl border border-neutral-100 gap-1">
                     <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Hourly Rate</span>
-                    <span className="text-sm font-bold" style={{ color: "#15803d" }}>
+                    <span className="text-sm font-bold" style={{ color: "#c2412d" }}>
                       ${userData.hourlyRate}/hr
                     </span>
                   </div>
@@ -102,7 +102,7 @@ export default async function ProfilePage() {
                     <span className="text-xs font-semibold text-neutral-400 uppercase tracking-wider block mb-2">Skills</span>
                     <div className="flex flex-wrap gap-1.5">
                       {userData.skills.map((skill, i) => (
-                        <Chip key={i} size="sm" style={{ background: "#dcfce7", color: "#15803d" }}>
+                        <Chip key={i} size="sm" style={{ background: "#fde8e4", color: "#c2412d" }}>
                           {skill}
                         </Chip>
                       ))}

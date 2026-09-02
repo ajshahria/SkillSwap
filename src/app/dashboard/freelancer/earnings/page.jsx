@@ -40,7 +40,7 @@ export default async function MyEarningsPage() {
     <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
       Total Earned
     </span>
-    <span className="text-3xl font-black" style={{ color: "#4ade80" }}>
+    <span className="text-3xl font-black" style={{ color: "#2dd4bf" }}>
       ${totalEarnings}
     </span>
   </div>
@@ -87,7 +87,7 @@ export default async function MyEarningsPage() {
                         </span>
                       </Table.Cell>
                       <Table.Cell>
-                        <span className="font-bold" style={{ color: "#15803d" }}>
+                        <span className="font-bold" style={{ color: "#c2412d" }}>
                           ${proposal.proposedBudget}
                         </span>
                       </Table.Cell>

@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function Unauthorized() {
   return (
-    <section className="min-h-screen bg-[#f8faf8] flex items-center justify-center px-4 sm:px-6 lg:px-8">
+    <section className="min-h-screen bg-[#faf8f5] flex items-center justify-center px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full text-center bg-white p-8 rounded-xl shadow-sm border border-red-100">
         
         {/* Warning Icon */}

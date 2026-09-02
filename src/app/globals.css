@@ -2,5 +2,32 @@
 @import "@heroui/styles"; 
 
 :root {
+  --brand-ink: #172554;
+  --brand-primary: #c2412d;
+  --brand-secondary: #0f766e;
+  --brand-surface: #faf8f5;
+  --brand-tint: #fde8e4;
   color: #111827;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 6%, rgb(253 232 228 / 55%), transparent 26rem),
+    radial-gradient(circle at 92% 18%, rgb(204 251 241 / 42%), transparent 24rem),
+    var(--brand-surface);
+  font-family: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+}
+
+h1, h2, h3 { letter-spacing: -0.025em; }
+::selection { background: var(--brand-primary); color: white; }
+:focus-visible { outline: 3px solid rgb(15 118 110 / 45%); outline-offset: 3px; }
+.brand-mark { filter: hue-rotate(110deg) saturate(.85) contrast(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

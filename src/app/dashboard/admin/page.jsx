@@ -29,8 +29,8 @@ export default async function AdminOverviewPage() {
 
   const stats = [
     { label: "Total Users", value: totalUsers, icon: Users, color: "#0f172a" },
-    { label: "Total Tasks", value: totalTasks, icon: ClipboardList, color: "#92400e" },
-    { label: "Total Revenue", value: `$${totalRevenue}`, icon: DollarSign, color: "#15803d" },
+    { label: "Total Tasks", value: totalTasks, icon: ClipboardList, color: "#0f766e" },
+    { label: "Total Revenue", value: `$${totalRevenue}`, icon: DollarSign, color: "#c2412d" },
     { label: "Active Tasks", value: activeTasks, icon: Activity, color: "#0369a1" },
   ];
 

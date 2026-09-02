@@ -9,12 +9,12 @@ const TasksSection = async() => {
   const recentTasks = tasks.slice(0, 6); 
 
   return (
-    <section className="bg-[#f8faf8] py-16 px-4 sm:px-6 lg:px-8">
+    <section className="bg-[#faf8f5] py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         
         {/* Header Block */}
         <div className="text-center mb-12">
-          <span className="inline-block bg-[#dcfce7] text-[#15803d] text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
+          <span className="inline-block bg-[#fde8e4] text-[#c2412d] text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
             Open Opportunities
           </span>
           <h2 className="text-3xl font-bold text-[#0f172a] sm:text-4xl tracking-tight">
@@ -37,7 +37,7 @@ const TasksSection = async() => {
         <div className="text-center mt-12">
           <Link
             href="/tasks"
-            className="inline-flex items-center justify-center px-6 py-3 border border-[#0f172a] text-base font-medium rounded-md text-[#92400e] bg-transparent hover:bg-[#15803d] hover:border-none hover:text-white transition-colors duration-200"
+            className="inline-flex items-center justify-center px-6 py-3 border border-[#0f172a] text-base font-medium rounded-md text-[#0f766e] bg-transparent hover:bg-[#c2412d] hover:border-none hover:text-white transition-colors duration-200"
           >
             Browse All Tasks &rarr;
           </Link>

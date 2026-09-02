@@ -33,12 +33,12 @@ export default function Testimonials() {
 ];
 
   return (
-    <section className="w-full bg-[#f8faf8] py-16 px-4 md:px-8">
+    <section className="w-full bg-[#faf8f5] py-16 px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0f1a0f] tracking-tight mb-3">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#111827] tracking-tight mb-3">
             What Our Users Say
           </h2>
           <p className="text-sm md:text-base text-gray-600 max-w-xl mx-auto">
@@ -52,7 +52,7 @@ export default function Testimonials() {
           {reviews.map((review) => (
             <div 
               key={review.id} 
-              className="bg-white border border-[#15803d]/10 hover:border-[#15803d]/40 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white border border-[#c2412d]/10 hover:border-[#c2412d]/40 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 {/* Rating Stars */}
@@ -63,21 +63,21 @@ export default function Testimonials() {
                       size={16} 
                       strokeWidth={2}
                      
-                      color={i < review.rating ? "#22c55e" : "#e2e8f0"} 
-                      className={i < review.rating ? "fill-[#22c55e]" : "fill-transparent"}
+                      color={i < review.rating ? "#14b8a6" : "#e2e8f0"}
+                      className={i < review.rating ? "fill-[#14b8a6]" : "fill-transparent"}
                     />
                   ))}
                 </div>
 
                 {/* Review Text */}
-                <p className="text-[#0f1a0f] text-sm md:text-base leading-relaxed italic mb-6">
+                <p className="text-[#111827] text-sm md:text-base leading-relaxed italic mb-6">
                   &ldquo;{review.comment}&rdquo;
                 </p>
               </div>
 
               {/* User Info Wrapper */}
               <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#15803d]/20">
+                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#c2412d]/20">
                   <Image 
                     src={review.image} 
                     alt={review.name}
@@ -86,7 +86,7 @@ export default function Testimonials() {
                   />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0f1a0f] group-hover:text-[#92400e] transition-colors">
+                  <h4 className="text-sm font-bold text-[#111827] group-hover:text-[#0f766e] transition-colors">
                     {review.name}
                   </h4>
                   <p className="text-xs text-gray-500 font-medium">

@@ -46,7 +46,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className=" border-t-4 border-[#22c55e] bg-[#205c37] text-white">
+    <footer className="border-t-4 border-[#0f766e] bg-[#172554] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Logo & About */}
@@ -56,10 +56,10 @@ export default function Footer() {
               alt="SkillSwap"
               width={180}
               height={60}
-              className="mb-4"
+              className="brand-mark mb-4"
             />
 
-            <p className="text-sm leading-7 text-green-100">
+            <p className="text-sm leading-7 text-rose-100">
               Connect with skilled freelancers,
               post micro-tasks, collaborate
               efficiently, and get work done
@@ -78,7 +78,7 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block text-green-100 transition hover:text-green-300"
+                  className="block text-rose-100 transition hover:text-rose-300"
                 >
                   {link.name}
                 </Link>
@@ -97,7 +97,7 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block text-green-100 transition hover:text-green-300"
+                  className="block text-rose-100 transition hover:text-rose-300"
                 >
                   {link.name}
                 </Link>
@@ -114,7 +114,7 @@ export default function Footer() {
             <div className="space-y-4">
               <a
                 href="mailto:support@skillswap.com"
-                className="flex items-center gap-2 text-green-100 hover:text-green-300"
+                className="flex items-center gap-2 text-rose-100 hover:text-rose-300"
               >
                 <Mail size={18} />
                 support@skillswap.com
@@ -124,7 +124,7 @@ export default function Footer() {
                 {/* X */}
                 <a
                   href="#"
-                  className="rounded-full border border-green-500 p-2 transition hover:bg-green-600"
+                  className="rounded-full border border-rose-500 p-2 transition hover:bg-rose-600"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -139,14 +139,14 @@ export default function Footer() {
 
                 <a
                   href="#"
-                  className="rounded-full border border-green-500 p-2 transition hover:bg-green-600"
+                  className="rounded-full border border-rose-500 p-2 transition hover:bg-rose-600"
                 >
                   <LogoGithub size={18} />
                 </a>
 
                 <a
                   href="#"
-                  className="rounded-full border border-green-500 p-2 transition hover:bg-green-600"
+                  className="rounded-full border border-rose-500 p-2 transition hover:bg-rose-600"
                 >
                   <LogoLinkedin size={18} />
                 </a>
@@ -155,8 +155,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-green-700 pt-6">
-          <div className="flex flex-col items-center justify-between gap-3 text-sm text-green-100 md:flex-row">
+        <div className="mt-12 border-t border-rose-700 pt-6">
+          <div className="flex flex-col items-center justify-between gap-3 text-sm text-rose-100 md:flex-row">
             <p>
               © {new Date().getFullYear()} SkillSwap.
               All rights reserved.

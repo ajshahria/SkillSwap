@@ -66,10 +66,10 @@ export default function ManageUsersTable({ users }) {
   };
 
     return (
-          <div className="rounded-3xl border border-green-100 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-rose-100 bg-white p-6 shadow-sm">
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-[#0f1a0f]">
+          <h2 className="text-xl font-semibold text-[#111827]">
             Platform Users
           </h2>
           <p className="mt-1 text-sm text-gray-500">
@@ -137,7 +137,7 @@ export default function ManageUsersTable({ users }) {
                       className={`rounded-full px-3 py-1 text-xs font-medium ${
                         user.isBlocked
                           ? "bg-red-100 text-red-600"
-                          : "bg-green-100 text-green-700"
+                          : "bg-rose-100 text-rose-700"
                       }`}
                     >
                       {user.isBlocked ? "Blocked" : "Active"}

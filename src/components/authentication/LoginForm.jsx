@@ -70,7 +70,7 @@ export default function LoginForm() {
   router.refresh();
 };
   return (
-    <section className="min-h-screen bg-[#fafdf9]">
+    <section className="min-h-screen bg-[#f8f6f2]">
       <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-2">
         {/* LEFT */}
 
@@ -81,12 +81,12 @@ export default function LoginForm() {
         >
           <div>
             <div className="mb-8 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#166534] text-white">
+              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#1e3a5f] text-white">
                 <BriefcaseBusiness size={30} />
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-[#166534]">
+                <h2 className="text-3xl font-bold text-[#1e3a5f]">
                   SkillSwap
                 </h2>
 
@@ -96,9 +96,9 @@ export default function LoginForm() {
               </div>
             </div>
 
-            <h1 className="max-w-xl text-5xl font-bold leading-tight text-[#0f1a0f]">
+            <h1 className="max-w-xl text-5xl font-bold leading-tight text-[#111827]">
               Welcome Back.
-              <span className="mt-2 block text-[#166534]">
+              <span className="mt-2 block text-[#1e3a5f]">
                 Continue Your Journey.
               </span>
             </h1>
@@ -118,14 +118,14 @@ export default function LoginForm() {
                 <div key={item} className="flex items-center gap-3">
                   <ShieldCheck
                     size={20}
-                    className="text-[#22c55e]"
+                    className="text-[#14b8a6]"
                   />
                   <span className="text-gray-700">{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 inline-flex items-center gap-2 font-medium text-[#166534]">
+            <div className="mt-10 inline-flex items-center gap-2 font-medium text-[#1e3a5f]">
               Let&apos;s get back to work
               <ArrowRight size={18} />
             </div>
@@ -139,9 +139,9 @@ export default function LoginForm() {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center justify-center px-4 py-10"
         >
-          <div className="w-full max-w-lg rounded-[32px] border border-green-100 bg-white p-8 shadow-sm">
+          <div className="w-full max-w-lg rounded-[32px] border border-rose-100 bg-white p-8 shadow-sm">
             <div className="mb-8">
-              <h2 className="text-3xl font-bold text-[#0f1a0f]">
+              <h2 className="text-3xl font-bold text-[#111827]">
                 Login
               </h2>
 
@@ -213,7 +213,7 @@ export default function LoginForm() {
               {/* <div className="flex items-center justify-end">
                 <Link
                   href="/forgot-password"
-                  className="text-sm font-medium text-[#166534] hover:underline"
+                  className="text-sm font-medium text-[#1e3a5f] hover:underline"
                 >
                   Forgot Password?
                 </Link>
@@ -221,7 +221,7 @@ export default function LoginForm() {
 
               <Button
                 type="submit"
-                className="h-12 bg-[#166534] w-full text-white hover:bg-[#15803d]"
+                className="h-12 bg-[#1e3a5f] w-full text-white hover:bg-[#c2412d]"
               >
                 <ArrowRightFromSquare />
                 Login
@@ -246,7 +246,7 @@ export default function LoginForm() {
               Don&apos;t have an account?{" "}
               <Link
                 href={`/auth/signup?redirect=${redirectTo}`}
-                className="font-medium text-[#166534]"
+                className="font-medium text-[#1e3a5f]"
               >
                 Sign Up
               </Link>

@@ -27,7 +27,7 @@ export default function GoogleSignInButton() {
       fullWidth
       variant="bordered"
       onPress={handleGoogleSignIn}
-      className="h-12 border-green-200 hover:bg-green-50"
+      className="h-12 border-rose-200 hover:bg-rose-50"
       isDisabled={!enabled}
     >
       <div className="flex items-center gap-3">

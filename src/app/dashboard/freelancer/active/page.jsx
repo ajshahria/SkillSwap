@@ -33,7 +33,7 @@ export default async function ActiveProjectsPage() {
      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
   {[
     { label: "Active", value: active.length, color: "#FFBF00" },
-    { label: "Completed", value: completed.length, color: "#15803d" },
+    { label: "Completed", value: completed.length, color: "#c2412d" },
     { label: "Total", value: active.length + completed.length, color: "#0f172a" },
   ].map((stat) => (
     <div

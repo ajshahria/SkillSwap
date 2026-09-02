@@ -5,7 +5,7 @@ import { Card } from "@heroui/react";
 import { Calendar, DollarSign, User, Code2, Palette, PenLine, Megaphone, Wrench, Tag } from "lucide-react";
 
 const STATUS_COLOR = {
-  open: { bg: "#dcfce7", text: "#15803d" },
+  open: { bg: "#fde8e4", text: "#c2412d" },
   "In Progress": { bg: "#fef9c3", text: "#854d0e" },
   Completed: { bg: "#e0f2fe", text: "#0369a1" },
 };
@@ -31,11 +31,11 @@ export default function TaskCard({ task }) {
     <Link href={`/tasks/${task._id}`}>
       <Card
         ispressable="true"
-        className="w-full border border-green-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+        className="w-full border border-rose-100 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
         style={{ background: "#fff" }}
       >
         <Card.Header className="flex items-start justify-between gap-2 p-5 pb-0">
-          <CategoryIcon size={20} style={{ color: "#15803d" }} />
+          <CategoryIcon size={20} style={{ color: "#c2412d" }} />
           <span
             className="text-xs font-semibold px-2 py-0.5 rounded-full"
             style={{ background: statusStyle.bg, color: statusStyle.text }}
@@ -54,10 +54,10 @@ export default function TaskCard({ task }) {
           <p className="text-sm text-gray-500 line-clamp-2">{task.description}</p>
         </Card.Content>
 
-        <Card.Footer className="px-5 pb-5 pt-2 border-t border-green-50 flex flex-wrap gap-3 text-xs text-gray-500">
+        <Card.Footer className="px-5 pb-5 pt-2 border-t border-rose-50 flex flex-wrap gap-3 text-xs text-gray-500">
           <span className="flex items-center gap-1">
             <DollarSign size={12} />
-            <span style={{ color: "#15803d", fontWeight: 600 }}>${task.budget}</span>
+            <span style={{ color: "#c2412d", fontWeight: 600 }}>${task.budget}</span>
           </span>
           <span className="flex items-center gap-1">
             <Calendar size={12} />

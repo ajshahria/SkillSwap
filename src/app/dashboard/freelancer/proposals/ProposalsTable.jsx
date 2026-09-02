@@ -3,8 +3,8 @@
 import { Table, Chip } from "@heroui/react";
 
 const STATUS_STYLE = {
-  pending: { background: "#fef3c7", color: "#92400e" },
-  Accepted: { background: "#dcfce7", color: "#15803d" },
+  pending: { background: "#fef3c7", color: "#0f766e" },
+  Accepted: { background: "#fde8e4", color: "#c2412d" },
   Rejected: { background: "#fee2e2", color: "#991b1b" },
   Completed: { background: "#e0f2fe", color: "#0369a1" },
 };
@@ -43,12 +43,12 @@ export default function ProposalsTable({ proposals }) {
                   </span>
                 </Table.Cell>
                 <Table.Cell>
-                  <span className="font-semibold" style={{ color: "#15803d" }}>
+                  <span className="font-semibold" style={{ color: "#c2412d" }}>
                     ${proposal.proposedBudget}
                   </span>
                 </Table.Cell>
                 <Table.Cell>{proposal.estimatedDays} days</Table.Cell>
-                <Table.Cell style={{ color: "#92400e" }}>
+                <Table.Cell style={{ color: "#0f766e" }}>
                   {new Date(proposal.submittedAt).toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",

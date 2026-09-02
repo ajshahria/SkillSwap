@@ -29,7 +29,7 @@ export default function ActiveProjectsClient({ active, completed }) {
       {/* Active */}
       <div>
         <h2 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: "#0f172a" }}>
-          <Clock size={16} style={{ color: "#92400e" }} />
+          <Clock size={16} style={{ color: "#0f766e" }} />
           In Progress
         </h2>
 
@@ -54,10 +54,10 @@ export default function ActiveProjectsClient({ active, completed }) {
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <Chip size="sm" style={{ background: "#fef3c7", color: "#92400e" }}>
+                    <Chip size="sm" style={{ background: "#fef3c7", color: "#0f766e" }}>
                       In Progress
                     </Chip>
-                    <span className="text-sm font-bold" style={{ color: "#15803d" }}>
+                    <span className="text-sm font-bold" style={{ color: "#c2412d" }}>
                       ${proposal.proposedBudget}
                     </span>
                   </div>
@@ -82,7 +82,7 @@ export default function ActiveProjectsClient({ active, completed }) {
                     isDisabled={!deliverableUrls[proposal._id] || loadingId === proposal._id}
                     isLoading={loadingId === proposal._id}
                     onPress={() => handleDeliver(proposal)}
-                    style={{ background: "#15803d", color: "#fff" }}
+                    style={{ background: "#c2412d", color: "#fff" }}
                   >
                     Submit
                   </Button>
@@ -96,7 +96,7 @@ export default function ActiveProjectsClient({ active, completed }) {
       {/* Completed */}
       <div>
         <h2 className="text-base font-bold mb-4 flex items-center gap-2" style={{ color: "#0f172a" }}>
-          <CheckCircle size={16} style={{ color: "#15803d" }} />
+          <CheckCircle size={16} style={{ color: "#c2412d" }} />
           Completed
         </h2>
 
@@ -109,7 +109,7 @@ export default function ActiveProjectsClient({ active, completed }) {
             {completed.map((proposal) => (
               <div
                 key={proposal._id}
-                className="rounded-2xl border border-green-100 bg-white p-5 flex items-start justify-between gap-4"
+                className="rounded-2xl border border-rose-100 bg-white p-5 flex items-start justify-between gap-4"
               >
                 <div>
                   <h3 className="font-bold" style={{ color: "#0f172a" }}>
@@ -129,10 +129,10 @@ export default function ActiveProjectsClient({ active, completed }) {
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-sm font-bold" style={{ color: "#15803d" }}>
+                  <span className="text-sm font-bold" style={{ color: "#c2412d" }}>
                     ${proposal.proposedBudget}
                   </span>
-                  <Chip size="sm" style={{ background: "#dcfce7", color: "#15803d" }}>
+                  <Chip size="sm" style={{ background: "#fde8e4", color: "#c2412d" }}>
                     Completed
                   </Chip>
                   {proposal.deliverableUrl && (
@@ -141,7 +141,7 @@ export default function ActiveProjectsClient({ active, completed }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-1 text-xs font-medium"
-                      style={{ color: "#15803d" }}
+                      style={{ color: "#c2412d" }}
                     >
                       <ExternalLink size={13} />
                       View

@@ -84,7 +84,7 @@ export default function SignupPage() {
   };
 
   return (
-    <section className="min-h-screen bg-[#fafdf9]">
+    <section className="min-h-screen bg-[#f8f6f2]">
       <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-2">
         {/* LEFT */}
         <motion.div
@@ -94,12 +94,12 @@ export default function SignupPage() {
         >
           <div>
             <div className="mb-8 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#166534] text-white">
+              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#1e3a5f] text-white">
                 <BriefcaseBusiness size={30} />
               </div>
 
               <div>
-                <h2 className="text-3xl font-bold text-[#166534]">
+                <h2 className="text-3xl font-bold text-[#1e3a5f]">
                   SkillSwap
                 </h2>
 
@@ -109,9 +109,9 @@ export default function SignupPage() {
               </div>
             </div>
 
-            <h1 className="max-w-xl text-5xl font-bold leading-tight text-[#0f1a0f]">
+            <h1 className="max-w-xl text-5xl font-bold leading-tight text-[#111827]">
               Turn Your Skills Into
-              <span className="block text-[#166534]">
+              <span className="block text-[#1e3a5f]">
                 Real Opportunities.
               </span>
             </h1>
@@ -136,7 +136,7 @@ export default function SignupPage() {
                 >
                   <ShieldCheck
                     size={20}
-                    className="text-[#22c55e]"
+                    className="text-[#14b8a6]"
                   />
 
                   <span className="text-gray-700">
@@ -148,7 +148,7 @@ export default function SignupPage() {
 
             <div className="mt-10 flex gap-8">
               <div>
-                <h3 className="text-3xl font-bold text-[#166534]">
+                <h3 className="text-3xl font-bold text-[#1e3a5f]">
                   1200+
                 </h3>
 
@@ -158,7 +158,7 @@ export default function SignupPage() {
               </div>
 
               <div>
-                <h3 className="text-3xl font-bold text-[#166534]">
+                <h3 className="text-3xl font-bold text-[#1e3a5f]">
                   450+
                 </h3>
 
@@ -168,7 +168,7 @@ export default function SignupPage() {
               </div>
 
               <div>
-                <h3 className="text-3xl font-bold text-[#166534]">
+                <h3 className="text-3xl font-bold text-[#1e3a5f]">
                   98%
                 </h3>
 
@@ -178,7 +178,7 @@ export default function SignupPage() {
               </div>
             </div>
 
-            <div className="mt-10 inline-flex items-center gap-2 font-medium text-[#166534]">
+            <div className="mt-10 inline-flex items-center gap-2 font-medium text-[#1e3a5f]">
               Start your journey today
               <ArrowRight size={18} />
             </div>
@@ -191,9 +191,9 @@ export default function SignupPage() {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center justify-center px-4 py-10"
         >
-          <div className="w-full max-w-xl rounded-[32px] border border-green-100 bg-white p-8 shadow-sm">
+          <div className="w-full max-w-xl rounded-[32px] border border-rose-100 bg-white p-8 shadow-sm">
             <div className="mb-8">
-              <h2 className="text-3xl font-bold text-[#0f1a0f]">
+              <h2 className="text-3xl font-bold text-[#111827]">
                 Create Account
               </h2>
 
@@ -333,7 +333,7 @@ export default function SignupPage() {
 
               <Button
                 type="submit"
-                className="h-12 w-full bg-[#166534] text-white hover:bg-[#15803d]"
+                className="h-12 w-full bg-[#1e3a5f] text-white hover:bg-[#c2412d]"
               >
                 <Check />
                 Create Account
@@ -345,7 +345,7 @@ export default function SignupPage() {
                 className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
                   status.type ===
                   "success"
-                    ? "border-green-200 bg-green-50 text-green-700"
+                    ? "border-rose-200 bg-rose-50 text-rose-700"
                     : "border-red-200 bg-red-50 text-red-600"
                 }`}
               >
@@ -371,7 +371,7 @@ export default function SignupPage() {
               Already have an account?{" "}
               <Link
                 href="/auth/login"
-                className="font-medium text-[#166534]"
+                className="font-medium text-[#1e3a5f]"
               >
                 Login
               </Link>

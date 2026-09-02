@@ -7,8 +7,8 @@ import { Calendar, Clock, User } from "lucide-react";
 import { rejectProposal } from "@/lib/actions/proposals";
 
 const STATUS_STYLE = {
-  pending: { background: "#fef3c7", color: "#92400e" },
-  Accepted: { background: "#dcfce7", color: "#15803d" },
+  pending: { background: "#fef3c7", color: "#0f766e" },
+  Accepted: { background: "#fde8e4", color: "#c2412d" },
   Rejected: { background: "#fee2e2", color: "#991b1b" },
   Completed: { background: "#e0f2fe", color: "#0369a1" },
 };
@@ -69,7 +69,7 @@ export default function ManageProposalsClient({ proposals }) {
                   {taskProposals.length} proposal{taskProposals.length > 1 ? "s" : ""}
                 </span>
                 {hasAccepted && (
-                  <Chip size="sm" style={{ background: "#dcfce7", color: "#15803d" }}>
+                  <Chip size="sm" style={{ background: "#fde8e4", color: "#c2412d" }}>
                     Hired
                   </Chip>
                 )}
@@ -98,12 +98,12 @@ export default function ManageProposalsClient({ proposals }) {
                         <Table.Row key={proposal._id}>
                           <Table.Cell>
                             <span className="flex items-center gap-1.5 font-medium" style={{ color: "#0f172a" }}>
-                              <User size={13} style={{ color: "#92400e" }} />
+                              <User size={13} style={{ color: "#0f766e" }} />
                               {proposal.freelancerName}
                             </span>
                           </Table.Cell>
                           <Table.Cell>
-                            <span className="font-semibold" style={{ color: "#15803d" }}>
+                            <span className="font-semibold" style={{ color: "#c2412d" }}>
                               ${proposal.proposedBudget}
                             </span>
                           </Table.Cell>
@@ -148,7 +148,7 @@ export default function ManageProposalsClient({ proposals }) {
                                     type="submit"
                                     disabled={hasAccepted}
                                     className="text-xs font-semibold px-3 py-1.5 rounded-xl transition disabled:opacity-50"
-                                    style={{ background: "#15803d", color: "#fff" }}
+                                    style={{ background: "#c2412d", color: "#fff" }}
                                   >
                                     Accept & Pay
                                   </button>

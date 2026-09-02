@@ -14,7 +14,7 @@ import {
 const COLORS = {
   Open: "#FFBF00",
   "In Progress": "#0369a1",
-  Completed: "#15803d",
+  Completed: "#c2412d",
 };
 
 export default function ClientDashboardHomePage({ stats, name }) {
@@ -46,7 +46,7 @@ export default function ClientDashboardHomePage({ stats, name }) {
           { label: "Total Tasks", value: total, color: "#0f172a" },
           { label: "Open Tasks", value: open, color: "#FFBF00" },
           { label: "In Progress", value: inProgress, color: "#0369a1" },
-          { label: "Total Spent", value: `$${totalSpent}`, color: "#15803d" },
+          { label: "Total Spent", value: `$${totalSpent}`, color: "#c2412d" },
         ].map((stat) => (
           <div
             key={stat.label}

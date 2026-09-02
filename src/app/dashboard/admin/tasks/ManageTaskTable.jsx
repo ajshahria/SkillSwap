@@ -44,7 +44,7 @@ export default function ManageTasksTable({ tasks }) {
                 <Table.Cell>
                   <Link
                     href={`/tasks/${task._id}`}
-                    className="text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-[#92400e] px-3 py-1.5 rounded-xl transition"
+                    className="text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-[#0f766e] px-3 py-1.5 rounded-xl transition"
                   >
                     Details
                   </Link>

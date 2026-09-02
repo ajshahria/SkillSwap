@@ -37,11 +37,11 @@ export default async function BrowseTasksPage({ searchParams }) {
     // console.log("tasks",tasks);
 
   return (
-    <main className="min-h-screen" style={{ background: "#f8faf8" }}>
+    <main className="min-h-screen" style={{ background: "#faf8f5" }}>
       <div className="max-w-7xl mx-auto px-4 py-10 ">
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold" style={{ color: "#14532d" }}>
-            Browse <span style={{ color: "#15803d" }}>Tasks</span>
+          <h1 className="text-3xl md:text-4xl font-bold" style={{ color: "#172554" }}>
+            Browse <span style={{ color: "#c2412d" }}>Tasks</span>
           </h1>
           <p className="text-gray-500 text-sm mt-1">
             Find the perfect task that matches your skills

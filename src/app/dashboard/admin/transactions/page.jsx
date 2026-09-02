@@ -39,7 +39,7 @@ export default async function TransactionsPage() {
           <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#64748b" }}>
             Total Revenue
           </span>
-          <span className="text-3xl font-black" style={{ color: "#15803d" }}>
+          <span className="text-3xl font-black" style={{ color: "#c2412d" }}>
             ${totalRevenue}
           </span>
         </div>
@@ -76,7 +76,7 @@ export default async function TransactionsPage() {
                         </span>
                       </Table.Cell>
                       <Table.Cell>
-                        <span className="font-bold" style={{ color: "#15803d" }}>
+                        <span className="font-bold" style={{ color: "#c2412d" }}>
                           ${payment.amount}
                         </span>
                       </Table.Cell>
@@ -94,8 +94,8 @@ export default async function TransactionsPage() {
                           size="sm"
                           style={
                             payment.paymentStatus === "paid"
-                              ? { background: "#dcfce7", color: "#15803d" }
-                              : { background: "#fef3c7", color: "#92400e" }
+                              ? { background: "#fde8e4", color: "#c2412d" }
+                              : { background: "#fef3c7", color: "#0f766e" }
                           }
                         >
                           {payment.paymentStatus}

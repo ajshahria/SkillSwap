@@ -15,14 +15,14 @@ function PlanCard({ plan }) {
         plan.popular ? "shadow-md" : ""
       }`}
       style={{
-        background: plan.popular ? "#14532d" : "#fff",
-        borderColor: plan.popular ? "#14532d" : "#e5e7eb",
+        background: plan.popular ? "#172554" : "#fff",
+        borderColor: plan.popular ? "#172554" : "#e5e7eb",
       }}
     >
       {plan.popular && (
         <div
           className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap"
-          style={{ background: "#dcfce7", color: "#15803d" }}
+          style={{ background: "#fde8e4", color: "#c2412d" }}
         >
           Most Popular
         </div>
@@ -37,7 +37,7 @@ function PlanCard({ plan }) {
         >
           <Icon
             size={20}
-            style={{ color: plan.popular ? "#fff" : "#15803d" }}
+            style={{ color: plan.popular ? "#fff" : "#c2412d" }}
           />
         </div>
         <div>
@@ -88,7 +88,7 @@ function PlanCard({ plan }) {
           >
             <Check
               size={14}
-              style={{ color: plan.popular ? "#86efac" : "#15803d" }}
+              style={{ color: plan.popular ? "#e89a8d" : "#c2412d" }}
             />
             {feature}
           </li>
@@ -102,8 +102,8 @@ function PlanCard({ plan }) {
               className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-110"
         style={
           plan.popular
-            ? { background: "#fff", color: "#14532d" }
-            : { background: "#0f172a", color: "#f8faf8" }
+            ? { background: "#fff", color: "#172554" }
+            : { background: "#0f172a", color: "#faf8f5" }
         }
           >
             {plan.cta}
@@ -116,8 +116,8 @@ function PlanCard({ plan }) {
         className="w-full py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-110"
         style={
           plan.popular
-            ? { background: "#fff", color: "#14532d" }
-            : { background: "#0f172a", color: "#f8faf8" }
+            ? { background: "#fff", color: "#172554" }
+            : { background: "#0f172a", color: "#faf8f5" }
         }
       >
         {plan.cta}
@@ -138,7 +138,7 @@ export default function PricingClient({ role, clientPlans, freelancerPlans }) {
         <div className="text-center">
           <h1 className="text-4xl font-black" style={{ color: "#111827" }}>
             Simple, Transparent{" "}
-            <span style={{ color: "#15803d" }}>Pricing</span>
+            <span style={{ color: "#c2412d" }}>Pricing</span>
           </h1>
           <p className="mt-3 max-w-lg" style={{ color: "#6b7280" }}>
             Choose the plan that fits your needs. Upgrade or downgrade anytime.
@@ -156,7 +156,7 @@ export default function PricingClient({ role, clientPlans, freelancerPlans }) {
               className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200"
               style={
                 tab === "freelancer"
-                  ? { background: "#14532d", color: "#fff" }
+                  ? { background: "#172554", color: "#fff" }
                   : { color: "#6b7280" }
               }
             >
@@ -168,7 +168,7 @@ export default function PricingClient({ role, clientPlans, freelancerPlans }) {
               className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200"
               style={
                 tab === "client"
-                  ? { background: "#14532d", color: "#fff" }
+                  ? { background: "#172554", color: "#fff" }
                   : { color: "#6b7280" }
               }
             >
@@ -189,7 +189,7 @@ export default function PricingClient({ role, clientPlans, freelancerPlans }) {
             }}
           >
             Showing{" "}
-            <span style={{ color: "#15803d" }} className="font-bold">
+            <span style={{ color: "#c2412d" }} className="font-bold">
               {role === "client" ? "Client" : "Freelancer"}
             </span>{" "}
             Plans
