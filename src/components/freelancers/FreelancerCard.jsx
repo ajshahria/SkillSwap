@@ -4,7 +4,7 @@ import {
   Card,
   Chip,
 } from "@heroui/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Star } from "lucide-react";
 
 const FreelancerCard = ({ freelancer }) => {
   return (
@@ -41,8 +41,19 @@ const FreelancerCard = ({ freelancer }) => {
             {freelancer.title || "Freelancer"}
           </p>
 
+          <div className="mt-4 flex items-center justify-center gap-4 text-sm">
+            <span className="flex items-center gap-1 font-bold text-amber-600">
+              <Star size={16} className="fill-amber-400 text-amber-400" />
+              {Number(freelancer.rating || 0).toFixed(1)}
+            </span>
+            <span className="flex items-center gap-1 text-slate-500">
+              <BriefcaseBusiness size={15} />
+              {freelancer.completedJobs || 0} jobs
+            </span>
+          </div>
+
           {/* Skills */}
-          <div className="mt-5 flex h-7 flex-wrap justify-center gap-2">
+          <div className="mt-5 flex min-h-7 flex-wrap justify-center gap-2">
             {freelancer.skills?.slice(0, 3).map((skill) => (
               <Chip
                 key={skill}
@@ -55,20 +66,17 @@ const FreelancerCard = ({ freelancer }) => {
             ))}
           </div>
 
-         
           <div className="mt-8 flex w-full items-center justify-between border-t border-neutral-100 pt-5">
-
-            {/* <div>
+            <div>
               <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Rating
+                Hourly rate
               </p>
-
-              <p className="font-bold text-amber-500">
-                ⭐ New
+              <p className="font-bold text-[#1e3a5f]">
+                ${freelancer.hourlyRate || 0}/hr
               </p>
-            </div> */}
+            </div>
 
-            <div className="flex items-center gap-2 font-semibold text-rose-700 transition-all group-hover:gap-3">
+            <div className="flex items-center gap-2 font-semibold text-[#c2412d] transition-all group-hover:gap-3">
               View Profile
               <ArrowRight
                 size={18}

@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
-  Users,
   ShieldCheck,
   BriefcaseBusiness,
   ArrowRight,
@@ -13,16 +12,12 @@ import {
 import { Eye, EyeSlash, Check } from "@gravity-ui/icons";
 import {
   Button,
-  CheckboxGroup,
-  Checkbox,
   Description,
   FieldError,
   Form,
   Input,
   Label,
   TextField,
-  RadioGroup,
-  Radio,
 } from "@heroui/react";
 
 import { authClient } from "@/lib/auth-client";
@@ -36,16 +31,8 @@ export default function SignupPage() {
 
   const [role, setRole] = useState("client");
 
-  const [status, setStatus] = useState({
-    type: "",
-    message: "",
-  });
-
   const searchParams = useSearchParams();
-    const redirectTo = searchParams.get("redirect") || "/";
-  console.log(searchParams, "redirect to", redirectTo);
-
-    // console.log("role",role)
+  const redirectTo = searchParams.get("redirect") || "/";
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -302,34 +289,57 @@ export default function SignupPage() {
                 </span>
               </TextField>
 
-  <div className="flex flex-col gap-4">
-  <Label>Account Type</Label>
+              <fieldset className="flex flex-col gap-3">
+                <legend className="text-sm font-medium text-[#111827]">
+                  Account Type
+                </legend>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    {
+                      value: "client",
+                      label: "Client",
+                      description: "Post tasks and hire talent",
+                    },
+                    {
+                      value: "freelancer",
+                      label: "Freelancer",
+                      description: "Find work and earn",
+                    },
+                  ].map((option) => {
+                    const selected = role === option.value;
 
- <RadioGroup
-  defaultValue="client"
-  name="role"
-  orientation="horizontal"
-  onChange={(value) => setRole(value)}
->
-  <Radio value="client" className="">
-    <Radio.Control>
-      <Radio.Indicator />
-    </Radio.Control>
-    <Radio.Content>
-      <Label>Client</Label>
-    </Radio.Content>
-  </Radio>
-
-  <Radio value="freelancer">
-    <Radio.Control>
-      <Radio.Indicator />
-    </Radio.Control>
-    <Radio.Content>
-      <Label>Freelancer</Label>
-    </Radio.Content>
-  </Radio>
-</RadioGroup>
-</div>
+                    return (
+                      <label
+                        key={option.value}
+                        className={`cursor-pointer rounded-2xl border p-4 transition ${
+                          selected
+                            ? "border-[#1e3a5f] bg-[#1e3a5f]/5 shadow-sm"
+                            : "border-slate-200 bg-white hover:border-[#14b8a6]"
+                        }`}
+                      >
+                        <span className="flex items-start gap-3">
+                          <input
+                            type="radio"
+                            name="role"
+                            value={option.value}
+                            checked={selected}
+                            onChange={(event) => setRole(event.target.value)}
+                            className="mt-1 h-4 w-4 accent-[#1e3a5f]"
+                          />
+                          <span>
+                            <span className="block font-semibold text-[#111827]">
+                              {option.label}
+                            </span>
+                            <span className="mt-1 block text-xs leading-5 text-slate-500">
+                              {option.description}
+                            </span>
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               <Button
                 type="submit"
@@ -339,19 +349,6 @@ export default function SignupPage() {
                 Create Account
               </Button>
             </Form>
-
-            {status.message && (
-              <div
-                className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
-                  status.type ===
-                  "success"
-                    ? "border-rose-200 bg-rose-50 text-rose-700"
-                    : "border-red-200 bg-red-50 text-red-600"
-                }`}
-              >
-                {status.message}
-              </div>
-            )}
 
             <div className="relative my-7">
               <div className="absolute inset-0 flex items-center">
