@@ -14,7 +14,7 @@ export default function FreelancerCard({ freelancer }) {
           <p className="mt-1.5"><Rating value={freelancer.rating} count={freelancer.reviewCount} /></p>
         </div>
       </div>
-      <p className="mt-4 text-sm leading-6 text-muted-ink">{freelancer.skills.slice(0, 4).join(", ") || "No skills listed yet"}</p>
+      <ul aria-label="Skills" className="mt-4 flex flex-wrap gap-1.5">{freelancer.skills.slice(0, 4).map((skill) => <li key={skill} className="rounded-lg bg-paper px-2.5 py-1 text-sm text-ink">{skill}</li>)}</ul>
       <p className="mt-auto pt-4 text-sm text-muted-ink">{freelancer.hourlyRate ? <><span className="font-display text-lg font-bold text-ink">{money(freelancer.hourlyRate)}</span> an hour</> : "Rate on request"}</p>
     </Link>
   );

@@ -4,5 +4,6 @@ import { safeRedirect } from "@/lib/safe-redirect";
 export const metadata = { title: "Sign up" };
 
 export default async function SignupPage({ searchParams }) {
-  return <SignupForm redirectTo={safeRedirect((await searchParams).redirect)} />;
+  const { redirect, role } = await searchParams;
+  return <SignupForm redirectTo={safeRedirect(redirect)} defaultRole={role === "freelancer" ? "freelancer" : "client"} />;
 }

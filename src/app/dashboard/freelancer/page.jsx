@@ -5,13 +5,13 @@ import { getPayments } from "@/lib/api/payments";
 import { getMySubscription } from "@/lib/api/plans";
 import { getMyProposals } from "@/lib/api/proposals";
 import { getRecommendedTasks } from "@/lib/api/task";
-import { getUserSession } from "@/lib/core/session";
+import { requiredRole } from "@/lib/core/session";
 import { money } from "@/lib/format";
 
 export const metadata = { title: "Overview" };
 
 export default async function FreelancerOverviewPage() {
-  const [user, proposals, payments, { plan, used }, recommended] = await Promise.all([getUserSession(), getMyProposals(), getPayments(), getMySubscription(), getRecommendedTasks()]);
+  const [user, proposals, payments, { plan, used }, recommended] = await Promise.all([requiredRole("freelancer"), getMyProposals(), getPayments(), getMySubscription(), getRecommendedTasks()]);
   const total = (escrow) => payments.filter((row) => row.paymentStatus === "paid" && row.escrowStatus === escrow).reduce((sum, row) => sum + row.amount, 0);
   const active = proposals.filter((row) => row.status === "Accepted").map((row) => ({ key: row._id, title: row.taskTitle, text: `${money(row.proposedBudget)} held for you by ${row.clientName}.`, href: `/projects/${row.taskId}`, action: "Open project" }));
 

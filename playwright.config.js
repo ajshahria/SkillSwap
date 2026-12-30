@@ -18,7 +18,7 @@ const env = {
 
 export default defineConfig({
   testDir: "e2e",
-  workers: 1,
+  workers: 3, // one per file: they use separate accounts
   timeout: 60000,
   expect: { timeout: 15000 },
   retries: process.env.CI ? 1 : 0,

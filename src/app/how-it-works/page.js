@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Lifecycle from "@/components/homepage/Lifecycle";
-import Footer from "@/components/shared/Footer";
 
 export const metadata = { title: "How it works", description: "From posting a task to releasing the payment, and what happens if the work isn't right." };
 
@@ -15,7 +14,6 @@ const faqs = [
 
 export default function HowItWorksPage() {
   return (
-    <>
       <main className="mx-auto max-w-7xl px-4 py-12">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
@@ -25,11 +23,14 @@ export default function HowItWorksPage() {
           </div>
           <Lifecycle />
         </div>
-        <section className="mt-20 max-w-3xl">
-          <h2 className="text-3xl font-bold text-ink">Good questions</h2>
-          <div className="mt-6 divide-y divide-line border-y border-line">
-            {faqs.map(([question, answer]) => (
-              <details key={question} className="group py-1">
+        <section className="mt-20 grid items-start gap-x-12 gap-y-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 className="text-3xl font-bold text-ink">Good questions</h2>
+            <p className="mt-3 max-w-md leading-7 text-muted-ink">What happens to your money, your messages and your reviews.</p>
+          </div>
+          <div className="divide-y divide-line border-y border-line">
+            {faqs.map(([question, answer], index) => (
+              <details key={question} open={index === 0} className="group py-1">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink">{question}<span aria-hidden className="text-xl text-coral transition-transform group-open:rotate-45">+</span></summary>
                 <p className="pb-5 leading-7 text-muted-ink">{answer}</p>
               </details>
@@ -37,7 +38,5 @@ export default function HowItWorksPage() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
   );
 }

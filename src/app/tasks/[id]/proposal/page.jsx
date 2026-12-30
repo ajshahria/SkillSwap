@@ -22,7 +22,7 @@ export default async function ProposalPage({ params }) {
     : left === 0 ? ["You have used this month's proposals", `The ${plan.name} plan includes ${plan.proposalLimit} a month.`, "/pricing", "Compare plans"] : null;
 
   return (
-    <main className="mx-auto grid max-w-5xl items-start gap-8 px-4 py-10 lg:grid-cols-[1fr_20rem]">
+    <main className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-10 lg:grid-cols-[1fr_20rem]">
       <div>
         <h1 className="text-3xl font-bold text-ink">Send a proposal</h1>
         <p className="mt-2 text-muted-ink">For <Link href={`/tasks/${id}`} className="font-semibold text-ink underline underline-offset-4">{task.title}</Link></p>

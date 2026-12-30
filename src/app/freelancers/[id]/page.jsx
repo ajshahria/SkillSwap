@@ -1,4 +1,5 @@
 import { cache } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Avatar from "@/components/shared/Avatar";
 import Rating from "@/components/shared/Rating";
@@ -20,8 +21,9 @@ export default async function FreelancerProfilePage({ params }) {
   const reviews = await getFreelancerReviews(id);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-center">
+    <main className="mx-auto max-w-7xl px-4 py-10">
+      <Link href="/freelancers" className="text-sm font-semibold text-[#a63523] hover:underline">All freelancers</Link>
+      <header className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
         <Avatar person={freelancer} size={104} />
         <div>
           <h1 className="text-3xl font-bold text-ink sm:text-4xl">{freelancer.name}</h1>
@@ -29,7 +31,7 @@ export default async function FreelancerProfilePage({ params }) {
           <p className="mt-2"><Rating value={freelancer.rating} count={freelancer.reviewCount} /></p>
         </div>
       </header>
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_18rem]">
+      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_20rem]">
         <div>
           {freelancer.bio && <p className="max-w-[65ch] text-lg leading-8 text-[#334155]">{freelancer.bio}</p>}
           <h2 className="mt-10 text-2xl font-bold text-ink">Reviews</h2>
@@ -52,6 +54,11 @@ export default async function FreelancerProfilePage({ params }) {
             ))}
           </dl>
           {freelancer.skills.length > 0 && <><h2 className="mt-6 border-t border-line pt-5 font-bold text-ink">Skills</h2><ul className="mt-3 flex flex-wrap gap-2">{freelancer.skills.map((skill) => <li key={skill} className="rounded-lg border border-line px-2.5 py-1 text-sm text-ink">{skill}</li>)}</ul></>}
+          <div className="mt-6 border-t border-line pt-5">
+            <h2 className="font-bold text-ink">Work with {freelancer.name.split(" ")[0]}</h2>
+            <p className="mt-1.5 text-sm leading-6 text-muted-ink">Post a task that needs these skills. It shows up for freelancers who have them, and they can send you a price.</p>
+            <Link href="/dashboard/client/post-task" className="btn btn-primary mt-4 w-full">Post a task</Link>
+          </div>
         </aside>
       </div>
     </main>

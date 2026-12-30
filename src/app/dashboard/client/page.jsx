@@ -3,13 +3,13 @@ import { ActionList, Empty, PageHeader, Stats } from "@/components/dashboard/par
 import { getPayments } from "@/lib/api/payments";
 import { getMyProposals } from "@/lib/api/proposals";
 import { getClientTasks } from "@/lib/api/task";
-import { getUserSession } from "@/lib/core/session";
+import { requiredRole } from "@/lib/core/session";
 import { money } from "@/lib/format";
 
 export const metadata = { title: "Overview" };
 
 export default async function ClientOverviewPage() {
-  const user = await getUserSession();
+  const user = await requiredRole("client");
   const [tasks, proposals, payments] = await Promise.all([getClientTasks(user.id), getMyProposals(), getPayments()]);
   const total = (escrow) => payments.filter((row) => row.paymentStatus === "paid" && row.escrowStatus === escrow).reduce((sum, row) => sum + row.amount, 0);
   const by = (status) => tasks.filter((task) => task.status === status);

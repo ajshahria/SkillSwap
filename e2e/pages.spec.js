@@ -39,6 +39,29 @@ test("freelancer demo shows explained matches", async ({ page }) => {
   await check(page);
 });
 
+test("task filters can be removed one at a time or all at once", async ({ page }) => {
+  await page.goto("/tasks?status=all&category=Design&search=zzz");
+  await expect(page.getByRole("heading", { name: "No tasks match these filters" })).toBeVisible();
+  await page.getByRole("button", { name: 'Remove filter: "zzz"' }).click();
+  await expect(page.getByLabel("Search")).toHaveValue("");
+  await expect(page.getByRole("link", { name: /Design a logo/ })).toBeVisible();
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(page).toHaveURL(/\/tasks$/);
+});
+
+test("freelancers can be searched, filtered and sorted", async ({ page }) => {
+  await page.goto("/freelancers");
+  const names = page.getByRole("heading", { level: 3 });
+  await page.getByRole("combobox", { name: /^Skill/ }).selectOption("TypeScript");
+  await expect(names).toHaveText(["Farhan Karim"]);
+  await page.getByRole("combobox", { name: /^Skill/ }).selectOption("");
+  await page.getByLabel("Sort by").selectOption("low");
+  await expect(names.first()).toHaveText("Tanim Chowdhury");
+  await page.getByRole("searchbox").fill("nobody at all");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  expect(await names.count()).toBeGreaterThan(4);
+});
+
 test("unknown tasks and profiles show the not-found page", async ({ page }) => {
   for (const path of ["/tasks/bad-id", "/freelancers/bad-id", "/tasks/64b000000000000000000000"]) {
     await page.goto(path);

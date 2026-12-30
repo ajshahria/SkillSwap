@@ -40,6 +40,9 @@ export default function Lifecycle() {
           </li>
         ))}
       </ol>
+      <button type="button" onClick={() => setCurrent((current + 1) % steps.length)} className="btn mt-3 w-full bg-white text-ink hover:bg-slate-200">
+        {released ? "Start again" : `Next: ${steps[current + 1].name.toLowerCase()}`}
+      </button>
     </div>
   );
 }
