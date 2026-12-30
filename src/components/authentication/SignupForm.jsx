@@ -10,7 +10,7 @@ import PasswordField from "./PasswordField";
 
 const roles = [["client", "I need work done", "Post tasks and hire"], ["freelancer", "I want to work", "Send proposals and earn"]];
 
-export default function SignupForm({ redirectTo }) {
+export default function SignupForm({ redirectTo, defaultRole }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +36,7 @@ export default function SignupForm({ redirectTo }) {
           <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
             {roles.map(([value, label, hint]) => (
               <label key={value} className="cursor-pointer rounded-xl border border-line p-3.5 has-checked:border-ink has-checked:bg-paper has-focus-visible:outline-3 has-focus-visible:outline-teal">
-                <span className="flex items-center gap-2.5 text-sm font-semibold text-ink"><input type="radio" name="role" value={value} defaultChecked={value === "client"} className="size-4 accent-[#c2412d]" /> {label}</span>
+                <span className="flex items-center gap-2.5 text-sm font-semibold text-ink"><input type="radio" name="role" value={value} defaultChecked={value === defaultRole} className="size-4 accent-[#c2412d]" /> {label}</span>
                 <span className="mt-1 block pl-6.5 text-sm text-muted-ink">{hint}</span>
               </label>
             ))}

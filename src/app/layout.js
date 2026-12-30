@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import Footer from "@/components/shared/Footer";
 import Navbar from "@/components/shared/Navbar";
 import { Toaster } from "sonner";
 import { siteUrl } from "@/lib/site";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <Toaster richColors position="top-center" />
         <div id="content" className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );

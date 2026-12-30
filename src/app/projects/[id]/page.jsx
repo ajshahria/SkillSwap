@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }) {
   const participant = user.role !== "admin";
 
   return (
-    <main className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 lg:grid-cols-[1fr_20rem]">
+    <main className="mx-auto grid max-w-7xl items-start gap-8 px-4 py-10 lg:grid-cols-[1fr_20rem]">
       <div>
         <Link href={`/dashboard/${user.role}`} className="text-sm font-semibold text-[#a63523] hover:underline">Dashboard</Link>
         <h1 className="mt-3 text-3xl font-bold leading-tight text-ink sm:text-4xl">{task.title}</h1>
