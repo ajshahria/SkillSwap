@@ -13,10 +13,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: ajshahria/SkillSwap-server
-          path: api
+      # Changes that span both repositories use the same branch name, so they are tested together.
+      - name: Get the API
+        run: git clone --depth 1 --branch "$BRANCH" "$API_REPO" api || git clone --depth 1 "$API_REPO" api
+        env:
+          API_REPO: https://github.com/ajshahria/SkillSwap-server.git
+          BRANCH: ${{ github.head_ref || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
