@@ -1,9 +1,6 @@
-import { requiredRole } from '@/lib/core/session'
+import { requiredRole } from "@/lib/core/session";
 
-
-export default async function AdminDashboardLayout({children}) {
-     await requiredRole("admin")
-  return (
-      children
-  )
+export default async function Layout({ children }) {
+  await requiredRole("admin");
+  return children;
 }

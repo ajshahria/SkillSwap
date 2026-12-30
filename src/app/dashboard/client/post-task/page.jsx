@@ -1,22 +1,8 @@
-export const metadata = {
-  title: "Post a Task | SkillSwap",
-  description: "Create a new task and hire freelancers",
-};
-
-import { getUserSession } from "@/lib/core/session";
+import { PageHeader } from "@/components/dashboard/parts";
 import PostTaskForm from "./PostTaskForm";
 
-const PostTaskPage = async() => {
-  const user = await getUserSession();
-  return (
-    <div className="max-w-3xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6">Post a New Task</h1>
+export const metadata = { title: "Post a task" };
 
-      <div className="bg-white border rounded-lg p-6 shadow-sm">
-        <PostTaskForm client={ user} />
-      </div>
-    </div>
-  );
-};
-
-export default PostTaskPage;
+export default function PostTaskPage() {
+  return <><PageHeader title="Post a task" text="Skills help the right freelancers find it. You pay nothing until you hire." /><PostTaskForm /></>;
+}

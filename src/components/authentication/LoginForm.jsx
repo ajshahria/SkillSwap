@@ -2,258 +2,38 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
-import { ArrowRight, BriefcaseBusiness, ShieldCheck } from "lucide-react";
-import { Eye, EyeSlash, ArrowRightFromSquare } from "@gravity-ui/icons";
-import {
-  Button,
-  Description,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  TextField,
-  Toast,
-} from "@heroui/react";
-
-
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import GoogleSignInButton from "./GoogleSignInBtn";
-import { toast } from "react-toastify";
-import { toast as sonnerToast } from "sonner";
-import { getLoginStatus } from "@/lib/actions/freelancer";
+import PasswordField from "./PasswordField";
 
-export default function LoginForm() {
+export default function LoginForm({ redirectTo }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [loading, setLoading] = useState(false);
 
-  const redirectTo = searchParams.get("redirect") || "/";
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setLoading(true);
+    const { data, error } = await authClient.signIn.email({ email: form.get("email"), password: form.get("password") });
+    setLoading(false);
+    if (error) return toast.error(error.message || "Email or password is incorrect");
+    router.push(redirectTo === "/" ? `/dashboard/${data.user.role}` : redirectTo);
+    router.refresh();
+  };
 
-  const [showPassword, setShowPassword] = useState(false);
-
- const handleSubmit = async (e) => {
-  e.preventDefault();
-
-  const formData = new FormData(e.currentTarget);
-  const user = Object.fromEntries(formData.entries());
-
-  const account = await getLoginStatus(user.email);
-
-  
-  if (!account.exists) {
-    sonnerToast.error("Invalid email or password");
-    return;
-  }
-
-  if (account.isBlocked) {
-    sonnerToast.error("Your account has been blocked.");
-    return;
-  }
-
-  const { data, error } = await authClient.signIn.email({
-    email: user.email,
-    password: user.password,
-    callbackURL: redirectTo,
-  });
-
-  if (error) {
-    toast.error(error.message || "Invalid email or password");
-    return;
-  }
-
-  sonnerToast.success("Logged In successfully 🎉");
-
-  const role = data?.user?.role;
-  const destination = role === "admin" || role === "freelancer" ? `/dashboard/${role}` : redirectTo;
-  router.push(destination);
-  router.refresh();
-};
   return (
-    <section className="min-h-screen bg-[#f8f6f2]">
-      <div className="mx-auto grid min-h-screen max-w-7xl lg:grid-cols-2">
-        {/* LEFT */}
-
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="hidden items-center px-8 py-16 lg:flex"
-        >
-          <div>
-            <div className="mb-8 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#1e3a5f] text-white">
-                <BriefcaseBusiness size={30} />
-              </div>
-
-              <div>
-                <h2 className="text-3xl font-bold text-[#1e3a5f]">
-                  SkillSwap
-                </h2>
-
-                <p className="text-sm text-gray-500">
-                  Freelance Micro-Task Platform
-                </p>
-              </div>
-            </div>
-
-            <h1 className="max-w-xl text-5xl font-bold leading-tight text-[#111827]">
-              Welcome Back.
-              <span className="mt-2 block text-[#1e3a5f]">
-                Continue Your Journey.
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-lg text-lg leading-8 text-gray-600">
-              Access your dashboard, manage projects, hire talent,
-              or complete tasks securely.
-            </p>
-
-            <div className="mt-10 space-y-5">
-              {[
-                "Secure authentication",
-                "Manage your projects",
-                "Track payments",
-                "Access your dashboard instantly",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <ShieldCheck
-                    size={20}
-                    className="text-[#14b8a6]"
-                  />
-                  <span className="text-gray-700">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 inline-flex items-center gap-2 font-medium text-[#1e3a5f]">
-              Let&apos;s get back to work
-              <ArrowRight size={18} />
-            </div>
-          </div>
-        </motion.div>
-
-        {/* RIGHT */}
-
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex items-center justify-center px-4 py-10"
-        >
-          <div className="w-full max-w-lg rounded-[32px] border border-rose-100 bg-white p-8 shadow-sm">
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold text-[#111827]">
-                Login
-              </h2>
-
-              <p className="mt-2 text-gray-500">
-                Welcome back to SkillSwap.
-              </p>
-            </div>
-
-            <Form
-              className="flex flex-col gap-5"
-              render={(props) => <form {...props} />}
-              onSubmit={handleSubmit}
-            >
-              <TextField
-                name="email"
-                type="email"
-                validate={(value) =>
-                  /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(
-                    value
-                  )
-                    ? null
-                    : "Please enter a valid email."
-                }
-              >
-                <Label>Email Address</Label>
-
-                <Input
-                  name="email"
-                  placeholder="Enter your email"
-                />
-
-                <FieldError />
-              </TextField>
-
-              <TextField
-                className="relative"
-                name="password"
-              >
-                <Label>Password</Label>
-
-                <Input
-                  name="password"
-                  type={
-                    showPassword ? "text" : "password"
-                  }
-                  placeholder="Enter password"
-                />
-
-                <Description>
-                  Enter your account password.
-                </Description>
-
-                <FieldError />
-
-                <span
-                  onClick={() =>
-                    setShowPassword(!showPassword)
-                  }
-                  className="absolute right-5 top-9 cursor-pointer"
-                >
-                  {showPassword ? (
-                    <Eye />
-                  ) : (
-                    <EyeSlash />
-                  )}
-                </span>
-              </TextField>
-
-              {/* <div className="flex items-center justify-end">
-                <Link
-                  href="/forgot-password"
-                  className="text-sm font-medium text-[#1e3a5f] hover:underline"
-                >
-                  Forgot Password?
-                </Link>
-              </div> */}
-
-              <Button
-                type="submit"
-                className="h-12 bg-[#1e3a5f] w-full text-white hover:bg-[#c2412d]"
-              >
-                <ArrowRightFromSquare />
-                Login
-              </Button>
-            </Form>
-
-            <div className="relative my-7">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200" />
-              </div>
-
-              <div className="relative flex justify-center">
-                <span className="bg-white px-4 text-xs uppercase text-gray-400">
-                  Or Continue With
-                </span>
-              </div>
-            </div>
-
-            <GoogleSignInButton />
-
-            <p className="mt-6 text-center text-sm text-gray-500">
-              Don&apos;t have an account?{" "}
-              <Link
-                href={`/auth/signup?redirect=${redirectTo}`}
-                className="font-medium text-[#1e3a5f]"
-              >
-                Sign Up
-              </Link>
-            </p>
-          </div>
-        </motion.div>
-      </div>
+    <section className="panel">
+      <h1 className="text-3xl font-bold text-ink">Log in</h1>
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+        <label className="block text-sm font-medium text-ink">Email<input name="email" type="email" autoComplete="email" required className="field mt-1.5" /></label>
+        <PasswordField autoComplete="current-password" />
+        <button type="submit" disabled={loading} className="btn btn-primary w-full">{loading ? "Logging in…" : "Log in"}</button>
+      </form>
+      <div className="my-5 border-t border-line" />
+      <GoogleSignInButton callbackURL={redirectTo} />
+      <p className="mt-6 text-sm text-muted-ink">New here? <Link href={`/auth/signup?redirect=${encodeURIComponent(redirectTo)}`} className="font-semibold text-ink underline underline-offset-4">Create an account</Link></p>
     </section>
   );
 }

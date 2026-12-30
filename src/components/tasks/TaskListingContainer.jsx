@@ -1,221 +1,74 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Pagination } from "@heroui/react";
-import { SlidersHorizontal, Briefcase } from "lucide-react";
 import TaskCard from "./TaskCard";
+import { categories } from "@/lib/categories";
 
-
-const CATEGORIES = ["Development", "Design", "Writing", "Marketing", "Other"];
-const STATUSES = ["open", "In Progress", "Completed"];
-const BUDGET_RANGES = [
-  { label: "Under $150", value: "0-150" },
-  { label: "$150 – $300", value: "150-300" },
-  { label: "$300 – $500", value: "300-500" },
-  { label: "$500+", value: "500-99999" },
+const selects = [
+  { key: "status", label: "Status", options: [["open", "Open"], ["In Progress", "In progress"], ["Submitted", "In review"], ["Completed", "Completed"], ["all", "Any status"]] },
+  { key: "category", label: "Category", options: [["", "Any category"], ...categories.map(({ name }) => [name, name])] },
+  { key: "budget", label: "Budget", options: [["", "Any budget"], ["0-150", "Up to $150"], ["150-300", "$150 to $300"], ["300-500", "$300 to $500"], ["500-99999", "$500 and up"]] },
+  { key: "sort", label: "Sort by", options: [["newest", "Newest"], ["budget", "Highest budget"], ["deadline", "Due soonest"]] },
 ];
 
-const PER_PAGE = 9;
-
-export default function TaskListingContainer({ tasks = [], total = 0, initialFilters }) {
+export default function TaskListingContainer({ tasks, total, totalPages, filters }) {
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [search, setSearch] = useState(filters.search);
+  const timer = useRef(null);
 
-  const [filters, setFilters] = useState({
-    search: initialFilters.search || "",
-    category: initialFilters.category || "",
-    status: initialFilters.status || "",
-    budget: initialFilters.budget || "",
-    page: Number(initialFilters.page) || 1,
-  });
+  const update = (changes) => {
+    clearTimeout(timer.current);
+    const next = { ...filters, search, page: 1, ...changes };
+    const query = new URLSearchParams(Object.entries(next).filter(([, value]) => value && value !== 1));
+    startTransition(() => router.replace(`/tasks?${query}`, { scroll: "page" in changes }));
+  };
 
-  const totalPages = Math.ceil(total / PER_PAGE);
-  const startItem = (filters.page - 1) * PER_PAGE + 1;
-  const endItem = Math.min(filters.page * PER_PAGE, total);
+  const handleSearch = (value) => {
+    setSearch(value);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => update({ search: value }), 350);
+  };
 
- 
+  // Following a link cancels a search that is still waiting, or it would pull the visitor back here.
   useEffect(() => {
-    const sp = new URLSearchParams();
-    if (filters.search) sp.set("search", filters.search);
-    if (filters.category) sp.set("category", filters.category);
-    if (filters.status) sp.set("status", filters.status);
-    if (filters.budget) sp.set("budget", filters.budget);
-    sp.set("page", filters.page);
-    router.push(`?${sp.toString()}`);
-  }, [filters.search, filters.category, filters.status, filters.budget, filters.page, router]);
-
-  const handleFilterChange = (key, value) => {
-    setFilters((prev) => ({ ...prev, [key]: value, page: 1 }));
-  };
-
-  const handleReset = () => {
-    setFilters({ search: "", category: "", status: "", budget: "", page: 1 });
-  };
-
-  const hasFilter = filters.search || filters.category || filters.status || filters.budget;
-
-  const getPageNumbers = () => {
-    const pages = [];
-    pages.push(1);
-    if (filters.page > 3) pages.push("ellipsis");
-    const start = Math.max(2, filters.page - 1);
-    const end = Math.min(totalPages - 1, filters.page + 1);
-    for (let i = start; i <= end; i++) pages.push(i);
-    if (filters.page < totalPages - 2) pages.push("ellipsis");
-    if (totalPages > 1) pages.push(totalPages);
-    return pages;
-  };
+    const cancel = (event) => { if (event.target.closest("a")) clearTimeout(timer.current); };
+    document.addEventListener("click", cancel, true);
+    return () => { document.removeEventListener("click", cancel, true); clearTimeout(timer.current); };
+  }, []);
 
   return (
-    <div>
-      {/* Filter Panel */}
-      <div
-        className="rounded-2xl border p-5 mb-6 space-y-4"
-        style={{ borderColor: "#f5c2b8", background: "#fff" }}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-medium" style={{ color: "#c2412d" }}>
-            <SlidersHorizontal size={15} />
-            Filter Tasks
+    <>
+      <form role="search" onSubmit={(event) => { event.preventDefault(); update({}); }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
+        <label className="text-sm font-medium text-ink sm:col-span-2 lg:col-span-1">Search
+          <input type="search" value={search} onChange={(event) => handleSearch(event.target.value)} placeholder="Skill, title or keyword" className="field mt-1.5" />
+        </label>
+        {selects.map(({ key, label, options }) => (
+          <label key={key} className="text-sm font-medium text-ink">{label}
+            <select value={filters[key]} onChange={(event) => update({ [key]: event.target.value })} className="field mt-1.5 cursor-pointer">
+              {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+            </select>
+          </label>
+        ))}
+      </form>
+      <p role="status" className="mt-6 text-sm text-muted-ink">{total === 1 ? "1 task" : `${total} tasks`}</p>
+      <div className={`mt-4 transition-opacity ${isPending ? "opacity-50" : ""}`}>
+        {tasks.length ? <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{tasks.map((task) => <TaskCard key={task._id} task={task} />)}</div> : (
+          <div className="panel py-14 text-center">
+            <h2 className="text-xl font-bold text-ink">No tasks match these filters</h2>
+            <p className="mt-2 text-muted-ink">Try a broader search, or start again.</p>
+            <button type="button" onClick={() => { clearTimeout(timer.current); setSearch(""); startTransition(() => router.replace("/tasks")); }} className="btn btn-outline mt-5">Clear filters</button>
           </div>
-          {hasFilter && (
-            <button
-              onClick={handleReset}
-              className="text-xs transition-colors"
-              style={{ color: "#c2412d" }}
-            >
-              Reset all
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-3">
-          {/* Search */}
-          <input
-            type="text"
-            placeholder="Search tasks..."
-            value={filters.search}
-            onChange={(e) => handleFilterChange("search", e.target.value)}
-            className="border rounded-xl px-4 py-2 text-sm outline-none w-full sm:w-56"
-            style={{ borderColor: "#f5c2b8", color: "#172554" }}
-          />
-
-          {/* Category */}
-          <select
-            value={filters.category}
-            onChange={(e) => handleFilterChange("category", e.target.value)}
-            className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#f5c2b8", color: filters.category ? "#172554" : "#9ca3af" }}
-          >
-            <option value="">All Categories</option>
-            {CATEGORIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-
-          {/* Status */}
-          <select
-            value={filters.status}
-            onChange={(e) => handleFilterChange("status", e.target.value)}
-            className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#f5c2b8", color: filters.status ? "#172554" : "#9ca3af" }}
-          >
-            <option value="">All Status</option>
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-
-          {/* Budget */}
-          <select
-            value={filters.budget}
-            onChange={(e) => handleFilterChange("budget", e.target.value)}
-            className="border rounded-xl px-4 py-2 text-sm outline-none cursor-pointer"
-            style={{ borderColor: "#f5c2b8", color: filters.budget ? "#172554" : "#9ca3af" }}
-          >
-            <option value="">Any Budget</option>
-            {BUDGET_RANGES.map((b) => (
-              <option key={b.value} value={b.value}>{b.label}</option>
-            ))}
-          </select>
-        </div>
+        )}
       </div>
-
-      {/* Count */}
-      <p className="text-sm text-gray-400 mb-4">
-        Showing {tasks.length > 0 ? `${startItem}–${endItem}` : "0"} of {total} tasks
-      </p>
-
-      {/* Grid */}
-      {tasks.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center">
-          <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-            style={{ background: "#fde8e4" }}
-          >
-            <Briefcase size={28} style={{ color: "#c2412d" }} />
-          </div>
-          <h2 className="font-semibold text-lg mb-2" style={{ color: "#172554" }}>
-            No tasks found
-          </h2>
-          <p className="text-sm text-gray-400">Try adjusting your filters.</p>
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-            {tasks.map((task) => (
-              <TaskCard key={task._id} task={task} />
-            ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <Pagination className="w-full mt-10">
-              <Pagination.Summary>
-                Showing {startItem}–{endItem} of {total} results
-              </Pagination.Summary>
-              <Pagination.Content>
-                <Pagination.Item>
-                  <Pagination.Previous
-                    isDisabled={filters.page === 1}
-                    onPress={() => setFilters((prev) => ({ ...prev, page: prev.page - 1 }))}
-                  >
-                    <Pagination.PreviousIcon />
-                    <span>Previous</span>
-                  </Pagination.Previous>
-                </Pagination.Item>
-
-                {getPageNumbers().map((p, i) =>
-                  p === "ellipsis" ? (
-                    <Pagination.Item key={`ellipsis-${i}`}>
-                      <Pagination.Ellipsis />
-                    </Pagination.Item>
-                  ) : (
-                    <Pagination.Item key={p}>
-                      <Pagination.Link
-                        isActive={p === filters.page}
-                        onPress={() => setFilters((prev) => ({ ...prev, page: p }))}
-                      >
-                        {p}
-                      </Pagination.Link>
-                    </Pagination.Item>
-                  )
-                )}
-
-                <Pagination.Item>
-                  <Pagination.Next
-                    isDisabled={filters.page === totalPages}
-                    onPress={() => setFilters((prev) => ({ ...prev, page: prev.page + 1 }))}
-                  >
-                    <span>Next</span>
-                    <Pagination.NextIcon />
-                  </Pagination.Next>
-                </Pagination.Item>
-              </Pagination.Content>
-            </Pagination>
-          )}
-        </>
+      {totalPages > 1 && (
+        <nav aria-label="Pages" className="mt-10 flex items-center justify-center gap-4">
+          <button type="button" className="btn btn-outline" disabled={filters.page <= 1} onClick={() => update({ page: filters.page - 1 })}>Previous</button>
+          <span className="text-sm text-muted-ink">Page {filters.page} of {totalPages}</span>
+          <button type="button" className="btn btn-outline" disabled={filters.page >= totalPages} onClick={() => update({ page: filters.page + 1 })}>Next</button>
+        </nav>
       )}
-    </div>
+    </>
   );
 }

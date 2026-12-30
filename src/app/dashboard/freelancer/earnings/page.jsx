@@ -1,116 +1,20 @@
-import { protectedFetch, serverFetch } from "@/lib/core/server";
-import { getUserSession } from "@/lib/core/session";
-import { Table, Chip } from "@heroui/react";
+import Link from "next/link";
+import { DataTable, Empty, PageHeader, Stats } from "@/components/dashboard/parts";
+import { getPayments } from "@/lib/api/payments";
+import { money, shortDate } from "@/lib/format";
 
-async function getCompletedProposals(email) {
-  const data = await protectedFetch(`/api/proposals?freelancerEmail=${email}`);
-  const proposals = data || [];
-  return proposals.filter((p) => p.status === "Completed");
-}
+export const metadata = { title: "Earnings" };
 
-export const metadata = {
-  title: "My Earnings | SkillSwap",
-};
-
-export default async function MyEarningsPage() {
-  const user = await getUserSession();
-  const completed = await getCompletedProposals(user?.email);
-
-  const totalEarnings = completed.reduce((sum, p) => sum + Number(p.proposedBudget), 0);
-
+export default async function EarningsPage() {
+  const payments = (await getPayments()).filter((row) => row.paymentStatus === "paid");
+  const total = (escrow) => payments.filter((row) => row.escrowStatus === escrow).reduce((sum, row) => sum + row.amount, 0);
+  const released = payments.filter((row) => row.escrowStatus === "released").length;
   return (
-    <div className="p-6 flex flex-col gap-6">
-
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#0f172a" }}>
-          My Earnings
-        </h1>
-        <p className="text-sm text-gray-400 mt-1">
-          Complete breakdown of your finished tasks and payments
-        </p>
-      </div>
-
-      {/* Stats */}
-     <div className="grid grid-cols-2 gap-4">
-  <div
-    className="rounded-2xl p-5 flex flex-col gap-1"
-    style={{ background: "#0f172a" }}
-  >
-    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-      Total Earned
-    </span>
-    <span className="text-3xl font-black" style={{ color: "#2dd4bf" }}>
-      ${totalEarnings}
-    </span>
-  </div>
-  <div
-    className="rounded-2xl p-5 flex flex-col gap-1"
-    style={{ background: "#0f172a" }}
-  >
-    <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-      Completed Tasks
-    </span>
-    <span className="text-3xl font-black text-white">
-      {completed.length}
-    </span>
-  </div>
-</div>
-
-      {/* Table */}
-      <div className="rounded-2xl border border-neutral-100 bg-white p-4">
-        {completed.length === 0 ? (
-          <div className="py-16 text-center">
-            <p className="text-sm text-gray-400">No completed tasks yet</p>
-          </div>
-        ) : (
-          <Table>
-            <Table.ScrollContainer>
-              <Table.Content aria-label="My Earnings" className="min-w-[600px]">
-                <Table.Header>
-                  <Table.Column isRowHeader>Task Title</Table.Column>
-                  <Table.Column>Client Name</Table.Column>
-                  <Table.Column>Amount Made</Table.Column>
-                  <Table.Column>Completion Date</Table.Column>
-                </Table.Header>
-                <Table.Body>
-                  {completed.map((proposal) => (
-                    <Table.Row key={proposal._id}>
-                      <Table.Cell>
-                        <span className="font-medium" style={{ color: "#0f172a" }}>
-                          {proposal.taskTitle}
-                        </span>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <span className="text-sm text-gray-600">
-                          {proposal.clientName}
-                        </span>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <span className="font-bold" style={{ color: "#c2412d" }}>
-                          ${proposal.proposedBudget}
-                        </span>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <span className="text-sm text-gray-400">
-                          {proposal.completionDate
-                            ? new Date(proposal.completionDate).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                                year: "numeric",
-                              })
-                            : "—"}
-                        </span>
-                      </Table.Cell>
-                    </Table.Row>
-                  ))}
-                </Table.Body>
-              </Table.Content>
-            </Table.ScrollContainer>
-          </Table>
-        )}
-      </div>
-
-    </div>
+    <>
+      <PageHeader title="Earnings" text="Money is held when a client hires you and released when they approve your work." />
+      <Stats items={[["Released", money(total("released"))], ["Held", money(total("held"))], ["Paid projects", released], ["Average project", money(released ? Math.round(total("released") / released) : 0)]]} />
+      {payments.length === 0 ? <Empty title="No earnings yet" text="Your first project will show up here as soon as a client hires you." href="/dashboard/freelancer/tasks" action="Find tasks" />
+        : <DataTable caption="Earnings" columns={["Project", "Amount", "Client paid", "State"]} rows={payments.map((row) => ({ key: row._id, cells: [<Link key="task" href={`/projects/${row.taskId}`} className="underline-offset-4 hover:underline">{row.taskTitle || "Project"}</Link>, money(row.amount), shortDate(row.paidAt), row.escrowStatus === "held" ? "Held" : "Released"] }))} />}
+    </>
   );
 }

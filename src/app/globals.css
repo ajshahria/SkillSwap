@@ -1,5 +1,17 @@
 @import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
+
+@theme inline {
+  --color-ink: var(--brand-ink);
+  --color-coral: var(--brand-primary);
+  --color-teal: var(--brand-secondary);
+  --color-paper: var(--brand-surface);
+  --color-tint: var(--brand-tint);
+  --color-line: #e7e0d8;
+  --color-muted-ink: #566078;
+  --font-sans: var(--font-body), "Segoe UI", sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
+}
 
 :root {
   --brand-ink: #172554;
@@ -10,18 +22,21 @@
   color: #111827;
 }
 
-body {
-  background:
-    radial-gradient(circle at 8% 6%, rgb(253 232 228 / 55%), transparent 26rem),
-    radial-gradient(circle at 92% 18%, rgb(204 251 241 / 42%), transparent 24rem),
-    var(--brand-surface);
-  font-family: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
-}
-
-h1, h2, h3 { letter-spacing: -0.025em; }
+body { background: var(--brand-surface); font-family: var(--font-body), "Segoe UI", sans-serif; }
+h1, h2, h3 { font-family: var(--font-heading), var(--font-body), sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
 ::selection { background: var(--brand-primary); color: white; }
-:focus-visible { outline: 3px solid rgb(15 118 110 / 45%); outline-offset: 3px; }
-.brand-mark { filter: hue-rotate(110deg) saturate(.85) contrast(1.05); }
+:focus-visible { outline: 3px solid rgb(15 118 110 / 55%); outline-offset: 3px; }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-primary { @apply bg-coral text-white hover:bg-[#a63523]; }
+  .btn-dark { @apply bg-ink text-white hover:bg-[#0e1a3f]; }
+  .btn-outline { @apply border-line bg-white text-ink hover:border-ink; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5 sm:p-6; }
+  .field { @apply w-full rounded-xl border border-[#d6cec4] bg-white px-4 py-2.5 text-sm text-ink placeholder:text-[#717a8f]; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

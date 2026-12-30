@@ -1,90 +1,41 @@
-import PricingClient from "@/components/pricing/PricingClient";
-import { Rocket, Zap, Crown, Star, Shield, Gem } from "lucide-react";
+import Link from "next/link";
+import CancelPlanButton from "@/components/pricing/CancelPlanButton";
+import Footer from "@/components/shared/Footer";
+import { getMySubscription, getPlans } from "@/lib/api/plans";
 import { getUserSession } from "@/lib/core/session";
+import { money } from "@/lib/format";
 
-const clientPlans = [
-  {
-    name: "Starter",
-    price: 0,
-    period: "month",
-    description: "Perfect for individuals with occasional tasks",
-    icon: "Star",
-    popular: false,
-    features: ["Post up to 3 tasks/month", "Basic proposal management", "Email support", "7-day task visibility"],
-    cta: "Get Started Free",
-  },
-  {
-    name: "Pro",
-    price: 19,
-    period: "month",
-    description: "For growing businesses with frequent hiring needs",
-    icon: "Rocket",
-    popular: true,
-    features: ["Post up to 20 tasks/month", "Priority proposal ranking", "Live chat support", "30-day task visibility", "Featured task badge", "Proposal analytics"],
-    cta: "Start Pro Plan",
-  },
-  {
-    name: "Business",
-    price: 49,
-    period: "month",
-    description: "For teams and agencies managing multiple projects",
-    icon: "Crown",
-    popular: false,
-    features: ["Unlimited task posts", "Dedicated account manager", "24/7 priority support", "90-day task visibility", "Advanced analytics", "Custom invoicing"],
-    cta: "Go Business",
-  },
-];
+export const metadata = { title: "Pricing", description: "Free for clients. Freelancers choose how many proposals they send each month." };
 
-const freelancerPlans = [
-  {
-    name: "Basic",
-    id: "freelancer_basic",
-    price: 0,
-    period: "month",
-    description: "Start your freelance journey with essential tools",
-    icon: "Shield",
-    popular: false,
-    features: ["Submit up to 5 proposals/month", "Basic profile listing", "Standard search ranking", "Community support"],
-    cta: "Join for Free",
-  },
-  {
-    name: "Growth",
-    id: "freelancer_growth",
-    price: 14,
-    period: "month",
-    description: "Boost your visibility and win more projects",
-    icon: "Zap",
-    popular: true,
-    features: ["Submit up to 30 proposals/month", "Highlighted profile badge", "Boosted search ranking", "Priority support", "Skills verification badge", "Early task access"],
-    cta: "Start Growing",
-  },
-  {
-    name: "Elite",
-    id: "freelancer_elite",
-    price: 39,
-    period: "month",
-    description: "For top freelancers who want maximum exposure",
-    icon: "Gem",
-    popular: false,
-    features: ["100 proposals", "Elite profile badge", "Top search placement", "Advanced earnings analytics", "Featured freelancer listing", "Portfolio showcase"],
-    cta: "Go Elite",
-  },
-];
-
-export const metadata = {
-  title: "Pricing | SkillSwap",
-  description: "Simple, transparent pricing for clients and freelancers.",
-};
-
-export default async function PricingPage() {
- const user= getUserSession()
+export default async function PricingPage({ searchParams }) {
+  const [{ error }, plans, user] = await Promise.all([searchParams, getPlans(), getUserSession()]);
+  const mine = user?.role === "freelancer" ? await getMySubscription() : null;
 
   return (
-    <PricingClient
-          role={user?.role}
-          user={user}
-      clientPlans={clientPlans}
-      freelancerPlans={freelancerPlans}
-    />
+    <>
+      <main className="mx-auto max-w-5xl px-4 py-12">
+        <h1 className="text-3xl font-bold text-ink sm:text-4xl">Free for clients. Freelancers pay for reach.</h1>
+        <p className="mt-3 max-w-xl text-muted-ink">Posting tasks and hiring costs nothing. Plans only change how many proposals a freelancer can send each month.</p>
+        {error && <p role="alert" className="mt-6 rounded-xl bg-red-50 p-4 text-sm text-red-900">{String(error)}</p>}
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {plans.map((plan) => {
+            const current = mine?.plan.id === plan.id;
+            return (
+              <section key={plan.id} className={`panel flex flex-col ${current ? "border-ink" : ""}`}>
+                <h2 className="text-xl font-bold text-ink">{plan.name}</h2>
+                <p className="mt-3"><span className="font-display text-4xl font-bold text-ink">{plan.price ? money(plan.price) : "Free"}</span>{plan.price > 0 && <span className="text-muted-ink"> a month</span>}</p>
+                <p className="mb-8 mt-4 text-ink">{plan.proposalLimit} proposals a month</p>
+                <div className="mt-auto">
+                  {current ? <><p className="mb-3 text-sm text-muted-ink">Your plan. {mine.used} of {plan.proposalLimit} used this month.</p>{mine.canCancel && <CancelPlanButton />}</>
+                    : !user ? <Link href="/auth/signup?redirect=/pricing" className="btn btn-outline w-full">Sign up</Link>
+                    : mine && plan.price > 0 && <form action="/api/checkout_sessions" method="POST"><button name="plan_id" value={plan.id} className="btn btn-primary w-full">Choose {plan.name}</button></form>}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

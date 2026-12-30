@@ -1,128 +1,67 @@
 "use client";
 
-import { updateProfile } from "@/lib/actions/users";
-import { Button, Modal, Form, TextField, Label, Input, FieldError } from "@heroui/react";
-import { PencilLine } from "lucide-react";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Modal } from "@heroui/react";
+import { toast } from "sonner";
+import { updateProfile } from "@/lib/actions/users";
 
-export default function EditProfileModal({ userData }) {
+export default function EditProfileModal({ user }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const isFreelancer = userData.role === "freelancer";
+  const isFreelancer = user.role === "freelancer";
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    const formData = new FormData(e.currentTarget);
-    const body = {
-      name: formData.get("name"),
-      image: formData.get("image"),
-    };
-
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const changes = { name: form.get("name") };
+    // Sent only when edited: older photos are site-relative paths, which the API does not accept as input.
+    if (form.get("image") !== (user.image || "")) changes.image = form.get("image");
     if (isFreelancer) {
-      body.title = formData.get("title");
-      body.bio = formData.get("bio");
-      body.hourlyRate = Number(formData.get("hourlyRate"));
-      const skillsRaw = formData.get("skills");
-      body.skills = skillsRaw
-        ? skillsRaw.split(",").map((s) => s.trim()).filter(Boolean)
-        : [];
+      changes.title = form.get("title");
+      changes.bio = form.get("bio");
+      changes.skills = form.get("skills").split(",").map((skill) => skill.trim()).filter(Boolean);
+      if (form.get("hourlyRate")) changes.hourlyRate = Number(form.get("hourlyRate"));
     }
-
-    await updateProfile(userData._id, body);
-
+    setLoading(true);
+    const { error } = await updateProfile(user._id, changes);
     setLoading(false);
-    window.location.reload();
+    if (error) return toast.error(error);
+    toast.success("Profile saved");
+    setOpen(false);
+    router.refresh();
   };
 
   return (
-    <Modal>
-      <Button
-        className="w-full font-semibold"
-        style={{ background: "#c2412d", color: "#fff" }}
-      >
-        <PencilLine size={15} />
-        Edit Profile
-      </Button>
-
-      <Modal.Backdrop>
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="btn btn-primary">Edit profile</button>
+      <Modal.Backdrop isOpen={open} onOpenChange={setOpen}>
         <Modal.Container>
-          <Modal.Dialog className="sm:max-w-[480px]">
+          <Modal.Dialog className="sm:max-w-lg">
             <Modal.CloseTrigger />
-
-            <Modal.Header>
-              <Modal.Heading style={{ color: "#0f172a" }}>
-                Edit Profile
-              </Modal.Heading>
-            </Modal.Header>
-
+            <Modal.Header><Modal.Heading>Edit profile</Modal.Heading></Modal.Header>
             <Modal.Body>
-              <Form
-                className="flex flex-col gap-4"
-                render={(props) => <form {...props} onSubmit={handleSubmit} />}
-              >
-                <TextField name="name" defaultValue={userData.name}>
-                  <Label>Full Name</Label>
-                  <Input placeholder="Your name" />
-                  <FieldError />
-                </TextField>
-
-                <TextField name="image" defaultValue={userData.image || ""}>
-                  <Label>Profile Image URL</Label>
-                  <Input placeholder="https://..." />
-                  <FieldError />
-                </TextField>
-
-                <TextField name="email" isDisabled defaultValue={userData.email}>
-                  <Label>Email</Label>
-                  <Input />
-                </TextField>
-
+              <form id="profile-form" onSubmit={handleSubmit} className="space-y-4 p-1">
+                <label className="block text-sm font-medium text-ink">Name<input name="name" required minLength={2} maxLength={80} defaultValue={user.name} className="field mt-1.5" /></label>
+                <label className="block text-sm font-medium text-ink">Photo link<input name="image" defaultValue={user.image || ""} placeholder="https://" className="field mt-1.5" /></label>
                 {isFreelancer && (
                   <>
-                    <TextField name="title" defaultValue={userData.title || ""}>
-                      <Label>Professional Title</Label>
-                      <Input placeholder="e.g. Frontend Developer" />
-                      <FieldError />
-                    </TextField>
-
-                    <TextField name="skills" defaultValue={userData.skills?.join(", ") || ""}>
-                      <Label>Skills (comma separated)</Label>
-                      <Input placeholder="React, Next.js, Tailwind" />
-                      <FieldError />
-                    </TextField>
-
-                    <TextField name="bio" defaultValue={userData.bio || ""}>
-                      <Label>Bio</Label>
-                      <Input placeholder="Tell clients about yourself..." />
-                      <FieldError />
-                    </TextField>
-
-                    <TextField name="hourlyRate" type="number" defaultValue={userData.hourlyRate || ""}>
-                      <Label>Hourly Rate (USD)</Label>
-                      <Input placeholder="e.g. 40" />
-                      <FieldError />
-                    </TextField>
+                    <label className="block text-sm font-medium text-ink">What you do<input name="title" maxLength={100} defaultValue={user.title} placeholder="Frontend developer" className="field mt-1.5" /></label>
+                    <label className="block text-sm font-medium text-ink">Skills, separated by commas<input name="skills" defaultValue={user.skills?.join(", ")} placeholder="React, Accessibility" className="field mt-1.5" /></label>
+                    <label className="block text-sm font-medium text-ink">Hourly rate (USD)<input name="hourlyRate" type="number" min="1" defaultValue={user.hourlyRate} className="field mt-1.5" /></label>
+                    <label className="block text-sm font-medium text-ink">About you<textarea name="bio" rows={4} maxLength={1000} defaultValue={user.bio} className="field mt-1.5" /></label>
                   </>
                 )}
-
-                <Modal.Footer>
-                  <Button variant="secondary" slot="close">
-                    Cancel
-                  </Button>
-                  <Button
-                    type="submit"
-                    isLoading={loading}
-                    style={{ background: "#c2412d", color: "#fff" }}
-                  >
-                    Save Changes
-                  </Button>
-                </Modal.Footer>
-              </Form>
+              </form>
             </Modal.Body>
+            <Modal.Footer>
+              <button type="button" onClick={() => setOpen(false)} className="btn btn-outline">Cancel</button>
+              <button type="submit" form="profile-form" disabled={loading} className="btn btn-primary">{loading ? "Saving…" : "Save"}</button>
+            </Modal.Footer>
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>
-    </Modal>
+    </>
   );
 }

@@ -1,42 +1,31 @@
+import Link from "next/link";
+import { ActionList, Empty, PageHeader, Stats } from "@/components/dashboard/parts";
+import TaskCard from "@/components/tasks/TaskCard";
+import { getPayments } from "@/lib/api/payments";
+import { getMySubscription } from "@/lib/api/plans";
+import { getMyProposals } from "@/lib/api/proposals";
+import { getRecommendedTasks } from "@/lib/api/task";
 import { getUserSession } from "@/lib/core/session";
-import FreelancerOverviewClient from "./FreelancerOverviewClient";
-import { protectedFetch, serverFetch } from "@/lib/core/server";
+import { money } from "@/lib/format";
 
-async function getProposals(email) {
-  const data = await protectedFetch(`/api/proposals?freelancerEmail=${email}`);
-  return data || [];
-}
-
-export const metadata = {
-  title: "Overview | Freelancer Dashboard",
-};
+export const metadata = { title: "Overview" };
 
 export default async function FreelancerOverviewPage() {
-  const user = await getUserSession();
-  const proposals = await getProposals(user?.email);
-
-  const total = proposals.length;
-  const pending = proposals.filter((p) => p.status === "pending").length;
-  const accepted = proposals.filter((p) => p.status === "Accepted").length;
-  const rejected = proposals.filter((p) => p.status === "Rejected").length;
-  const completed = proposals.filter((p) => p.status === "Completed").length;
-  const totalEarnings = proposals
-    .filter((p) => p.status === "Completed")
-    .reduce((sum, p) => sum + Number(p.proposedBudget), 0);
-
-  const stats = { total, pending, accepted, rejected, completed, totalEarnings };
+  const [user, proposals, payments, { plan, used }, recommended] = await Promise.all([getUserSession(), getMyProposals(), getPayments(), getMySubscription(), getRecommendedTasks()]);
+  const total = (escrow) => payments.filter((row) => row.paymentStatus === "paid" && row.escrowStatus === escrow).reduce((sum, row) => sum + row.amount, 0);
+  const active = proposals.filter((row) => row.status === "Accepted").map((row) => ({ key: row._id, title: row.taskTitle, text: `${money(row.proposedBudget)} held for you by ${row.clientName}.`, href: `/projects/${row.taskId}`, action: "Open project" }));
 
   return (
-    <div className="p-6 flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-bold" style={{ color: "#0f172a" }}>
-          Overview
-        </h1>
-        <p className="text-sm text-gray-400 mt-1">
-          Your freelance activity at a glance
-        </p>
-      </div>
-      <FreelancerOverviewClient stats={stats} name={user?.name} />
-    </div>
+    <>
+      <PageHeader title={`Hello, ${user.name.split(" ")[0]}`}><Link href="/tasks" className="btn btn-primary">Browse tasks</Link></PageHeader>
+      <Stats items={[["Active projects", active.length], ["Held for you", money(total("held"))], ["Released to you", money(total("released"))], ["Proposals this month", `${used} of ${plan.proposalLimit}`]]} />
+      <ActionList title="Active projects" items={active} />
+      <section>
+        <h2 className="mb-4 text-xl font-bold text-ink">Matched to your skills</h2>
+        {!recommended.hasSkills ? <Empty title="Tell us what you're good at" text="Add skills to your profile and matching tasks will appear here." href="/profile" action="Add skills" />
+          : recommended.tasks.length === 0 ? <Empty title="No matches right now" text="New tasks that fit your skills will appear here." href="/tasks" action="Browse all tasks" />
+          : <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{recommended.tasks.slice(0, 3).map((task) => <TaskCard key={task._id} task={task} />)}</div>}
+      </section>
+    </>
   );
 }

@@ -1,161 +1,43 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { ClipboardList, Inbox, BadgeCheck, ChevronDown, ArrowRight, Zap, Shield, Star } from "lucide-react";
+import Lifecycle from "@/components/homepage/Lifecycle";
+import Footer from "@/components/shared/Footer";
 
-const steps = [
-  {
-    number: "01",
-    icon: ClipboardList,
-    title: "Post a Task",
-    description: "Describe what you need — add a title, category, budget, and deadline. It takes less than 2 minutes to go live.",
-    bg: "linear-gradient(135deg, #f5c2b8, #e89a8d)",
-    details: ["Set your own budget", "Choose a deadline", "Pick a category", "Task goes live instantly"],
-  },
-  {
-    number: "02",
-    icon: Inbox,
-    title: "Receive Proposals",
-    description: "Skilled freelancers review your task and send proposals with their price, timeline, and a personal message.",
-    bg: "linear-gradient(135deg, #ccfbf1, #2dd4bf)",
-    details: ["Compare proposals side by side", "Read cover messages", "Check freelancer ratings", "No obligation to accept"],
-  },
-  {
-    number: "03",
-    icon: BadgeCheck,
-    title: "Hire & Pay Securely",
-    description: "Accept the best proposal, pay via Stripe, and the freelancer gets to work. Release payment when you're satisfied.",
-    bg: "linear-gradient(135deg, #fde8e4, #e89a8d)",
-    details: ["Stripe-secured payment", "Work starts after payment", "Submit deliverables", "Leave a review after"],
-  },
-];
+export const metadata = { title: "How it works", description: "From posting a task to releasing the payment, and what happens if the work isn't right." };
 
 const faqs = [
-  { question: "How do I know my payment is safe?", answer: "All payments go through Stripe — one of the world's most trusted payment platforms. Your card details are never stored on our servers." },
-  { question: "Can I negotiate the price with a freelancer?", answer: "Yes! Freelancers submit their proposed budget in their proposal. You can message them to discuss before accepting." },
-  { question: "What happens if I'm not happy with the work?", answer: "You can ask the freelancer to revise the deliverable. If needed, our support team is here to help resolve any disputes." },
-  { question: "How do I become a freelancer on SkillSwap?", answer: "Simply register with your email and select the Freelancer option during sign-up. Complete your profile and start applying to tasks." },
-  { question: "Is there a fee for posting tasks?", answer: "Posting tasks is completely free for clients. SkillSwap only takes a small platform fee from completed transactions." },
-  { question: "How quickly can I get proposals?", answer: "Most tasks receive their first proposal within a few hours. Popular categories like Design and Development tend to get responses fastest." },
-];
-
-const whyUs = [
-  { icon: Zap, title: "Fast & Simple", desc: "Post a task in under 2 minutes. No lengthy forms or contracts." },
-  { icon: Shield, title: "Secure Payments", desc: "Every payment is processed through Stripe with full encryption." },
-  { icon: Star, title: "Vetted Freelancers", desc: "Real ratings and reviews from verified clients on every profile." },
+  ["When does the freelancer get the money?", "When you approve the delivered work. Until then it is marked as held. This is a portfolio project running in Stripe test mode, so the ledger is real but no money moves."],
+  ["What if the work isn't what I asked for?", "Request changes and say what to fix. The project goes back to the freelancer and the payment stays held. You can do this more than once."],
+  ["Can two freelancers be hired for one task?", "No. If two payments arrive at the same moment, the first one wins and the other is refunded automatically."],
+  ["Who can see our messages and the delivered work?", "The client, the freelancer and site admins. Delivery links and email addresses never appear on public pages."],
+  ["Where do ratings come from?", "Only from clients who finished a project here, with one review per project."],
+  ["What does it cost?", "Clients pay nothing beyond the price they agree. Freelancers can send five proposals a month for free, and more with a paid plan."],
 ];
 
 export default function HowItWorksPage() {
-  const [openFaq, setOpenFaq] = useState(null);
-
   return (
-    <div style={{ background: "#faf8f5" }} className="min-h-screen">
-
-      {/* HERO */}
-      <section className="relative overflow-hidden px-6 pb-10 pt-20 text-center">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(21,128,61,0.07), transparent)" }} />
-        <div className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-5" style={{ background: "#fde8e4", color: "#c2412d" }}>
-          ✦ How It Works
+    <>
+      <main className="mx-auto max-w-7xl px-4 py-12">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h1 className="text-3xl font-bold leading-tight text-ink sm:text-5xl">The money follows the work</h1>
+            <p className="mt-5 max-w-lg text-lg leading-8 text-muted-ink">Post a task with a budget and a deadline. Freelancers send a price, a timeframe and a message. From there, every project takes the same four steps.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><Link href="/dashboard/client/post-task" className="btn btn-primary">Post a task</Link><Link href="/tasks" className="btn btn-outline">Find work</Link></div>
+          </div>
+          <Lifecycle />
         </div>
-        <h1 className="mx-auto mb-4 max-w-2xl text-5xl font-extrabold leading-tight tracking-tight" style={{ color: "#1a1919" }}>
-          Get things done in{" "}
-          <span style={{ color: "#c2412d" }}>3 simple steps</span>
-        </h1>
-        <p className="mx-auto mb-8 max-w-md text-[17px] leading-relaxed" style={{ color: "#6b7280" }}>
-          SkillSwap connects clients with skilled freelancers for fast, affordable micro-tasks.
-        </p>      
-      </section>
-
-      {/* STEPS */}
-      <section className="mx-auto max-w-7xl px-6 py-10">
-        <div className="mb-14 text-center">
-          <h2 className="mb-2 text-4xl font-extrabold tracking-tight" style={{ color: "#172554" }}>The Process</h2>
-          <p className="text-[15px]" style={{ color: "#6b7280" }}>Simple, transparent, and designed for speed</p>
-        </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {steps.map(({ number, icon: Icon, title, description, bg, details }, i) => (
-            <div
-              key={i}
-              className="group relative overflow-hidden rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-              style={{ background: "#fff", borderColor: "#fde8e4" }}
-            >
-              {/* bg circle decoration */}
-              <div className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full transition-transform duration-500 group-hover:scale-150" style={{ background: "#fff4f1" }} />
-              <div className="relative z-10">
-                <div className="mb-4 text-7xl font-black leading-none" style={{ color: "#a6b2bf" }}>{number}</div>
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:rotate-[-5deg] group-hover:scale-110" style={{ background: bg }}>
-                  <Icon size={26} color="#c2412d" />
-                </div>
-                <h3 className="mb-2 text-xl font-bold" style={{ color: "#172554" }}>{title}</h3>
-                <p className="mb-5 text-sm leading-relaxed" style={{ color: "#6b7280" }}>{description}</p>
-                <ul className="space-y-1.5">
-                  {details.map((d, j) => (
-                    <li key={j} className="flex items-center gap-2 text-[13px]" style={{ color: "#374151" }}>
-                      <span className="font-bold" style={{ color: "#c2412d" }}>✓</span>
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>      
-
-      {/* FAQ */}
-      <section className="mx-auto max-w-2xl px-6 py-20">
-        <div className="mb-12 text-center">
-          <h2 className="mb-2 text-4xl font-extrabold tracking-tight" style={{ color: "#1a1919" }}>Frequently Asked Questions</h2>
-          <p className="text-[15px]" style={{ color: "#6b7280" }}>Everything you need to know before getting started</p>
-        </div>
-        <div className="space-y-3">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="overflow-hidden rounded-2xl border transition-all duration-200"
-              style={{
-                background: "#fff",
-                borderColor: openFaq === i ? "#e89a8d" : "#fde8e4",
-                boxShadow: openFaq === i ? "0 8px 24px rgba(21,128,61,0.08)" : "none",
-              }}
-            >
-              <button
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-              >
-                <span className="text-[15px] font-semibold" style={{ color: "#172554" }}>{faq.question}</span>
-                <ChevronDown
-                  size={18}
-                  style={{ color: "#c2412d", flexShrink: 0, transform: openFaq === i ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.3s ease" }}
-                />
-              </button>
-              {openFaq === i && (
-                <div className="border-t px-6 pb-5 pt-4 text-sm leading-relaxed" style={{ color: "#6b7280", borderColor: "#fff4f1" }}>
-                  {faq.answer}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <div className="mx-6 mb-20 max-w-7xl overflow-hidden rounded-3xl px-10 py-16 text-center relative xl:mx-auto" style={{ background: "linear-gradient(135deg, #172554, #c2412d)" }}>
-        <div className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }} />
-        <div className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }} />
-        <h2 className="relative z-10 mb-3 text-4xl font-extrabold tracking-tight" style={{ color: "#fff" }}>Ready to get started?</h2>
-        <p className="relative z-10 mb-8 text-[16px]" style={{ color: "rgba(255,255,255,0.75)" }}>Join thousands of clients and freelancers already using SkillSwap</p>
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-3">
-          {/* <Link href="/register" className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-[15px] font-bold no-underline transition-all hover:-translate-y-0.5" style={{ background: "#fff", color: "#172554" }}>
-            Post a Task <ArrowRight size={15} />
-          </Link> */}
-          <Link href="/tasks" className="inline-flex items-center rounded-xl border-2 px-7 py-3.5 text-[15px] font-semibold no-underline transition-all hover:opacity-80" style={{ borderColor: "rgba(255,255,255,0.4)", color: "#fff" }}>
-            Browse Tasks
-          </Link>
-        </div>
-      </div>
-
-    </div>
+        <section className="mt-20 max-w-3xl">
+          <h2 className="text-3xl font-bold text-ink">Good questions</h2>
+          <div className="mt-6 divide-y divide-line border-y border-line">
+            {faqs.map(([question, answer]) => (
+              <details key={question} className="group py-1">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink">{question}<span aria-hidden className="text-xl text-coral transition-transform group-open:rotate-45">+</span></summary>
+                <p className="pb-5 leading-7 text-muted-ink">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

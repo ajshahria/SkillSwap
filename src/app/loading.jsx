@@ -1,14 +1,12 @@
-
 export default function Loading() {
   return (
-    <main className="min-h-screen flex items-center justify-center" style={{ background: "#faf8f5" }}>
-      <div className="flex flex-col items-center gap-4">
-        <div
-          className="w-12 h-12 rounded-full border-4 border-t-transparent animate-spin"
-          style={{ borderColor: "#c2412d", borderTopColor: "transparent" }}
-        />
-        <p className="text-sm font-medium" style={{ color: "#c2412d" }}>Loading...</p>
+    <div role="status" className="mx-auto max-w-7xl animate-pulse space-y-6 px-4 py-12">
+      <span className="sr-only">Loading</span>
+      <div className="h-9 w-64 rounded-lg bg-line" />
+      <div className="h-4 w-96 max-w-full rounded bg-line" />
+      <div className="grid gap-5 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[1, 2, 3].map((item) => <div key={item} className="h-48 rounded-2xl border border-line bg-white" />)}
       </div>
-    </main>
+    </div>
   );
 }
