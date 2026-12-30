@@ -22,4 +22,5 @@ export const requiredRole = async (role) => {
             : "/";
           redirect(ownDashboard)
      }
+     return user;
 }

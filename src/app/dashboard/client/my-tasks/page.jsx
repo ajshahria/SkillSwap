@@ -4,13 +4,13 @@ import { TaskDeleteAlert } from "@/components/dashboard/TaskDeleteAlert";
 import { DataTable, Empty, PageHeader } from "@/components/dashboard/parts";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { getClientTasks } from "@/lib/api/task";
-import { getUserSession } from "@/lib/core/session";
+import { requiredRole } from "@/lib/core/session";
 import { money, shortDate } from "@/lib/format";
 
 export const metadata = { title: "My tasks" };
 
 export default async function MyTasksPage() {
-  const user = await getUserSession();
+  const user = await requiredRole("client");
   const tasks = await getClientTasks(user.id);
   const isExpired = (task) => task.status === "open" && new Date(task.deadline) < new Date();
 
