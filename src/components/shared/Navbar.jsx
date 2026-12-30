@@ -1,181 +1,88 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, Users, Info, LayoutDashboard, LogOut, Menu, X, ChevronDown, User } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Menu, User, X } from "lucide-react";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-import { toast } from "react-toastify";
+import NotificationBell from "./NotificationBell";
 
-
-
-
-const navLinks = [
-  { icon: Search, name: "Browse Tasks", href: "/tasks" },
-  { icon: Users, name: "Freelancers", href: "/freelancers" },
-  { icon: Info, name: "How It Works", href: "/how-it-works" },
-];
+const navLinks = [["Tasks", "/tasks"], ["Freelancers", "/freelancers"], ["How it works", "/how-it-works"], ["Pricing", "/pricing"]];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { data: session } = authClient.useSession();
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  // console.log("user", user);
-  const router= useRouter()
-
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const account = useRef(null);
 
   useEffect(() => {
-    const handler = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target))
-        setDropdownOpen(false);
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    const close = (event) => { if (event.key === "Escape" || (event.type === "mousedown" && !account.current?.contains(event.target))) setAccountOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", close); };
   }, []);
 
-  const handleLogout = async () => {
+  const signOut = async () => {
+    setAccountOpen(false);
     await authClient.signOut();
-    toast("user logged out")
-    // router.push("/")
+    toast.success("Signed out");
+    router.push("/");
+    router.refresh();
   };
 
-  const dashboardHref =
-    user?.role === "admin" ? "/dashboard/admin" :
-    user?.role === "freelancer" ? "/dashboard/freelancer" :
-        "/dashboard/client";
-  const profileHref =
-    user?.role === "admin" ? "/profile/admin" : "/profile";
-    
-  
+  const links = (className) => navLinks.map(([name, href]) => {
+    const active = pathname.startsWith(href);
+    return <li key={href}><Link href={href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`${className} rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${active ? "bg-tint text-[#a63523]" : "text-muted-ink hover:text-ink"}`}>{name}</Link></li>;
+  });
 
   return (
-    <>
-      <style>{`
-        .navbar { position: sticky; top: 0; z-index: 50; width: 100%; background: rgba(248,250,248,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #fde8e4; }
-        .navbar-inner { max-width: 1280px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
-        .nav-middle { display: none; }
-        .nav-auth { display: none; }
-        .nav-hamburger { display: flex; }
-        .nav-mobile { display: block; border-top: 1px solid #fde8e4; background: #fff; padding: 8px 16px 12px; }
-        @media (min-width: 768px) {
-          .nav-middle { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
-          .nav-auth { display: flex; align-items: center; gap: 8px; }
-          .nav-hamburger { display: none; }
-          .nav-mobile { display: none; }
-        }
-        .nav-link { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 500; text-decoration: none; color: #6b7280; transition: all 0.15s; }
-        .nav-link:hover { background: #fff4f1; color: #c2412d; }
-        .nav-link.active { background: #fde8e4; color: #c2412d; }
-        .dropdown { position: absolute; right: 0; top: calc(100% + 8px); width: 210px; background: #fff; border: 1px solid #fde8e4; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); padding: 6px; z-index: 9999; }
-        .dropdown-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; color: #374151; transition: background 0.15s; background: none; border: none; cursor: pointer; width: 100%; }
-        .dropdown-item:hover { background: #fff4f1; color: #c2412d; }
-        .dropdown-item.danger { color: #ef4444; }
-        .dropdown-item.danger:hover { background: #fef2f2; }
-        .divider { height: 1px; background: #fff4f1; margin: 4px 0; }
-      `}</style>
-
-      <header className="navbar">
-        <nav className="navbar-inner">
-
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 no-underline shrink-0">
-            <Image src="/logo.png" alt="SkillSwap" width={40} height={40} className="brand-mark rounded-lg" />
-           <span style={{ color: "#172554" }} className="text-[17px] font-semibold tracking-tight">
-  SkillSwap
-</span>
-          </Link>
-
-          {/* Middle nav */}
-          <ul className="nav-middle">
-            {navLinks.map(({ icon: Icon, name, href }) => (
-              <li key={href}>
-                    <Link href={href} className={`nav-link ${pathname === href ? "active" : ""}`}>
-                        <Icon size={15} strokeWidth={2} />                      
-                  {name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Right */}
-          <div className="flex items-center gap-2">
-            {user ? (
-              <div style={{ position: "relative" }} ref={dropdownRef}>
-                <button
-                  onClick={() => setDropdownOpen((p) => !p)}
-                  className="flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-200 px-2 py-1.5 shadow-sm cursor-pointer hover:border-rose-400 transition-all"
-                >
-                  {user.image ? (
-                    <Image src={user.image} alt={user.name ?? ""} width={30} height={30} className="rounded-full object-cover" />
-                  ) : (
-                    <div className="flex size-7 items-center justify-center rounded-full bg-rose-800  text-[13px] font-semibold text-white">
-                      {user.name?.[0]?.toUpperCase() ?? "U"}
-                    </div>
-                  )}
-                  <ChevronDown size={13} color="green" className={`text-gray-400 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {dropdownOpen && (
-                  <div className="dropdown">
-                    <div className="px-3 py-2">
-                      <p className="text-[13px] font-semibold text-gray-800 truncate">{user.name}</p>
-                      <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
-                    </div>
-                    <div className="divider" />
-                    <Link href={dashboardHref} className="dropdown-item">
-                      <LayoutDashboard size={15} /> Dashboard
-                    </Link>
-                    <Link href={profileHref} className="dropdown-item">
-                      <User size={15} /> profile
-                    </Link>
-                    <div className="divider" />
-                    <button onClick={handleLogout} className="dropdown-item danger">
-                      <LogOut size={15} /> Sign out
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="nav-auth">
-                <Link href="/auth/login" className="rounded-lg border border-rose-200 px-4 py-2 text-[13.5px] font-medium text-rose-800 no-underline hover:bg-rose-50 hover:border-rose-400 transition-all">
-                  Log in
-                </Link>
-                <Link href="/auth/signup" className="rounded-lg bg-rose-700 px-4 py-2 text-[13.5px] font-medium text-white no-underline hover:bg-rose-800 transition-colors shadow-sm">
-                  Sign up
-                </Link>
-              </div>
-            )}
-
-            <button
-              onClick={() => setMobileOpen((p) => !p)}
-              className="nav-hamburger rounded-lg p-2 border-none bg-transparent text-gray-500 cursor-pointer hover:bg-rose-50 hover:text-rose-800 transition-colors"
-            >
-              {mobileOpen ? <X size={20} color="#172554" /> : <Menu size={20} color="#172554" />}
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile menu */}
-        {mobileOpen && (
-          <div className="nav-mobile">
-            {navLinks.map(({ icon: Icon, name, href }) => (
-              <Link key={href} href={href} className={`nav-link ${pathname === href ? "active" : ""}`} style={{ marginBottom: 2 }}>
-                <Icon size={16} /> {name}
-              </Link>
-            ))}
-            {!user && (
-              <div className="flex gap-2 mt-3 pt-3 border-t border-rose-50">
-                <Link href="/auth/login" className="flex-1 text-center rounded-lg border border-rose-200 py-2 text-[13.5px] font-medium text-green no-underline">Log in </Link>
-                <Link href="/auth/signup" className="flex-1 text-center rounded-lg bg-rose-700 py-2 text-[13.5px] font-medium text-white no-underline">Sign up</Link>
-              </div>
-            )}
-          </div>
-        )}
-      </header>
-    </>
+    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+        <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
+          <Image src="/favicon.png" alt="" width={34} height={34} className="rounded-lg" /> SkillSwap
+        </Link>
+        <ul className="hidden items-center gap-1 md:flex">{links("block")}</ul>
+        <div className="flex items-center gap-1.5">
+          {user && <NotificationBell key={user.id} />}
+          {user && (
+            <div className="relative" ref={account}>
+              <button type="button" onClick={() => setAccountOpen(!accountOpen)} aria-expanded={accountOpen} aria-label="Account menu" className="flex h-11 cursor-pointer items-center gap-1.5 rounded-xl px-1.5 hover:bg-tint">
+                {user.image ? <Image src={user.image} alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
+                  : <span className="grid size-8 place-items-center rounded-full bg-ink text-sm font-semibold text-white">{user.name?.[0]?.toUpperCase()}</span>}
+                <ChevronDown size={15} aria-hidden className="text-muted-ink" />
+              </button>
+              {accountOpen && (
+                <div className="absolute right-0 top-12 w-56 rounded-2xl border border-line bg-white p-2 text-sm shadow-xl">
+                  <p className="border-b border-line px-3 pb-2.5 pt-1"><span className="block truncate font-semibold text-ink">{user.name}</span><span className="block truncate text-xs text-muted-ink">{user.email}</span></p>
+                  <Link href={`/dashboard/${user.role}`} onClick={() => setAccountOpen(false)} className="mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2.5 hover:bg-paper"><LayoutDashboard size={16} aria-hidden /> Dashboard</Link>
+                  <Link href="/profile" onClick={() => setAccountOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 hover:bg-paper"><User size={16} aria-hidden /> Profile</Link>
+                  <button type="button" onClick={signOut} className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-red-700 hover:bg-red-50"><LogOut size={16} aria-hidden /> Sign out</button>
+                </div>
+              )}
+            </div>
+          )}
+          {!user && !isPending && (
+            <div className="hidden items-center gap-2 md:flex">
+              <Link href="/auth/login" className="btn btn-outline">Log in</Link>
+              <Link href="/auth/signup" className="btn btn-primary">Sign up</Link>
+            </div>
+          )}
+          <button type="button" onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-label="Menu" className="grid size-11 cursor-pointer place-items-center rounded-xl text-ink hover:bg-tint md:hidden">
+            {mobileOpen ? <X size={21} aria-hidden /> : <Menu size={21} aria-hidden />}
+          </button>
+        </div>
+      </nav>
+      {mobileOpen && (
+        <div className="border-t border-line bg-white p-3 md:hidden">
+          <ul>{links("block")}</ul>
+          {!user && <div className="mt-3 grid grid-cols-2 gap-2"><Link href="/auth/login" onClick={() => setMobileOpen(false)} className="btn btn-outline">Log in</Link><Link href="/auth/signup" onClick={() => setMobileOpen(false)} className="btn btn-primary">Sign up</Link></div>}
+        </div>
+      )}
+    </header>
   );
 }

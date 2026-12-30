@@ -1,94 +1,21 @@
 import Link from "next/link";
-import {
-  Avatar,
-  Card,
-  Chip,
-} from "@heroui/react";
-import { ArrowRight, BriefcaseBusiness, Star } from "lucide-react";
+import Avatar from "@/components/shared/Avatar";
+import Rating from "@/components/shared/Rating";
+import { money } from "@/lib/format";
 
-const FreelancerCard = ({ freelancer }) => {
+export default function FreelancerCard({ freelancer }) {
   return (
-    <Link href={`/freelancers/${encodeURIComponent(freelancer.email)}`} className="group block">
-      <Card className="relative overflow-hidden rounded-3xl border border-rose-100 bg-white p-6 transition-all duration-300 hover:-translate-y-2 hover:border-rose-300 hover:shadow-2xl">
-
-        
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-r from-rose-100 via-emerald-50 to-rose-50" />
-
-        {/* Content */}
-        <div className="relative flex flex-col items-center">
-
-          {/* Avatar */}
-          <Avatar className="h-24 w-24 border-4 border-white shadow-lg">
-            {freelancer.image ? (
-              <Avatar.Image
-                src={freelancer.image}
-                alt={freelancer.name}
-              />
-            ) : null}
-
-            <Avatar.Fallback className="text-xl font-bold">
-              {freelancer.name?.charAt(0)}
-            </Avatar.Fallback>
-          </Avatar>
-
-          {/* Name */}
-          <h3 className="mt-5 text-xl font-extrabold text-[#111827] text-center">
-            {freelancer.name}
-          </h3>
-
-          {/* Professional Title */}
-          <p className="mt-1 text-sm font-medium text-neutral-500 text-center">
-            {freelancer.title || "Freelancer"}
-          </p>
-
-          <div className="mt-4 flex items-center justify-center gap-4 text-sm">
-            <span className="flex items-center gap-1 font-bold text-amber-600">
-              <Star size={16} className="fill-amber-400 text-amber-400" />
-              {Number(freelancer.rating || 0).toFixed(1)}
-            </span>
-            <span className="flex items-center gap-1 text-slate-500">
-              <BriefcaseBusiness size={15} />
-              {freelancer.completedJobs || 0} jobs
-            </span>
-          </div>
-
-          {/* Skills */}
-          <div className="mt-5 flex min-h-7 flex-wrap justify-center gap-2">
-            {freelancer.skills?.slice(0, 3).map((skill) => (
-              <Chip
-                key={skill}
-                size="sm"
-                variant="flat"
-                className="bg-rose-100 text-rose-800 font-semibold"
-              >
-                {skill}
-              </Chip>
-            ))}
-          </div>
-
-          <div className="mt-8 flex w-full items-center justify-between border-t border-neutral-100 pt-5">
-            <div>
-              <p className="text-xs uppercase tracking-wide text-neutral-400">
-                Hourly rate
-              </p>
-              <p className="font-bold text-[#1e3a5f]">
-                ${freelancer.hourlyRate || 0}/hr
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 font-semibold text-[#c2412d] transition-all group-hover:gap-3">
-              View Profile
-              <ArrowRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </div>
-
-          </div>
+    <Link href={`/freelancers/${freelancer._id}`} className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-colors hover:border-ink">
+      <div className="flex gap-4">
+        <Avatar person={freelancer} size={64} />
+        <div>
+          <h3 className="text-lg font-bold text-ink group-hover:underline group-hover:underline-offset-4">{freelancer.name}</h3>
+          <p className="text-sm text-muted-ink">{freelancer.title || "Freelancer"}</p>
+          <p className="mt-1.5"><Rating value={freelancer.rating} count={freelancer.reviewCount} /></p>
         </div>
-      </Card>
+      </div>
+      <p className="mt-4 text-sm leading-6 text-muted-ink">{freelancer.skills.slice(0, 4).join(", ") || "No skills listed yet"}</p>
+      <p className="mt-auto pt-4 text-sm text-muted-ink">{freelancer.hourlyRate ? <><span className="font-display text-lg font-bold text-ink">{money(freelancer.hourlyRate)}</span> an hour</> : "Rate on request"}</p>
     </Link>
   );
-};
-
-export default FreelancerCard;
+}

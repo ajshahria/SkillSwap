@@ -1,42 +1,39 @@
 "use client";
 
-import { deleteTask } from "@/lib/actions/task";
-import { AlertDialog, Button } from "@heroui/react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
+import { AlertDialog } from "@heroui/react";
+import { toast } from "sonner";
+import { deleteTask } from "@/lib/actions/task";
 
 export function TaskDeleteAlert({ task }) {
   const router = useRouter();
+  const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const handleDelete = async () => {
     setLoading(true);
-    try {
-      await deleteTask(task._id);
-      toast.success("Task deleted");
-      router.refresh();
-    } catch (error) {
-      toast.error(error.message || "Task could not be deleted");
-    } finally {
-      setLoading(false);
-    }
+    const { error } = await deleteTask(task._id);
+    setLoading(false);
+    if (error) return toast.error(error);
+    toast.success("Task deleted");
+    setOpen(false);
+    router.refresh();
   };
   return (
-    <AlertDialog>
-      <Button size="sm" variant="danger" isDisabled={task.status !== "open"}>Delete</Button>
-      <AlertDialog.Backdrop>
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Delete ${task.title}`} className="btn btn-outline text-red-700">Delete</button>
+      <AlertDialog.Backdrop isOpen={open} onOpenChange={setOpen}>
         <AlertDialog.Container>
-          <AlertDialog.Dialog className="sm:max-w-[400px]">
-            <AlertDialog.CloseTrigger />
-            <AlertDialog.Header><AlertDialog.Icon status="danger" /><AlertDialog.Heading>Delete this task?</AlertDialog.Heading></AlertDialog.Header>
-            <AlertDialog.Body><p><strong>{task.title}</strong> will be removed. Tasks with an accepted proposal cannot be deleted.</p></AlertDialog.Body>
+          <AlertDialog.Dialog className="sm:max-w-md">
+            <AlertDialog.Header><AlertDialog.Heading>Delete this task?</AlertDialog.Heading></AlertDialog.Header>
+            <AlertDialog.Body><p>{task.title} and any proposals for it will be removed. This can&apos;t be undone.</p></AlertDialog.Body>
             <AlertDialog.Footer>
-              <Button slot="close" variant="tertiary">Cancel</Button>
-              <Button onPress={handleDelete} isLoading={loading} variant="danger">Delete task</Button>
+              <button type="button" onClick={() => setOpen(false)} className="btn btn-outline">Keep task</button>
+              <button type="button" onClick={handleDelete} disabled={loading} className="btn bg-red-700 text-white hover:bg-red-800">{loading ? "Deleting…" : "Delete task"}</button>
             </AlertDialog.Footer>
           </AlertDialog.Dialog>
         </AlertDialog.Container>
       </AlertDialog.Backdrop>
-    </AlertDialog>
+    </>
   );
 }

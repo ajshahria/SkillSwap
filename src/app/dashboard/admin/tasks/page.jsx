@@ -1,37 +1,27 @@
-import { protectedFetch, serverFetch } from "@/lib/core/server";
-import ManageTasksTable from "./ManageTaskTable";
+import Link from "next/link";
+import { DataTable, Empty, PageHeader } from "@/components/dashboard/parts";
+import { TaskDeleteAlert } from "@/components/dashboard/TaskDeleteAlert";
+import StatusBadge from "@/components/shared/StatusBadge";
+import { getTasks } from "@/lib/api/task";
+import { money, shortDate } from "@/lib/format";
 
-export default async function Page({ searchParams }) {
-  const searchParam = await searchParams;
-  const page = Number(searchParam?.page) || 1;
-  const perPage = Number(searchParam?.perPage) || 1000;
+export const metadata = { title: "Manage tasks" };
 
- const getTasks = async (params = {}) => {
-  return protectedFetch(
-    `/api/tasks?page=${params.page || 1}&perPage=${params.perPage || 1000}`
-  );
-};
-  const data = await getTasks();
-
-    // console.log(data);
+export default async function AdminTasksPage({ searchParams }) {
+  const page = Math.max(1, Number.parseInt((await searchParams).page, 10) || 1);
+  const { tasks, total, totalPages } = await getTasks(`limit=25&page=${page}`);
   return (
-    <div className="p-6 space-y-6">
-      {/* HEADER */}
-      <div>
-        <h1 className="text-2xl font-bold">Manage Tasks</h1>
-        <p className="text-gray-500">
-          View and manage all platform tasks. Admin can delete tasks that violate rules.
-        </p>
-
-        <p className="font-semibold text-right text-xs text-[#0f766e]  bg-rose-100 border-2 rounded-2xl p-2">
-          Total {data.total} task
-        </p>
-      </div>
-
-      
-
-      {/* TABLE */}
-      <ManageTasksTable tasks={data.tasks || []} />
-    </div>
+    <>
+      <PageHeader title="Tasks" text={`${total} in total. A task can be removed until someone is hired for it.`} />
+      {tasks.length === 0 ? <Empty title="No tasks here" text="There is nothing on this page." />
+        : <DataTable caption="Tasks" columns={["Task", "Client", "Budget", "Posted", "Status", "Actions"]} rows={tasks.map((task) => ({ key: task._id, cells: [<Link key="task" href={`/tasks/${task._id}`} className="underline-offset-4 hover:underline">{task.title}</Link>, task.clientName, money(task.budget), shortDate(task.createdAt), <StatusBadge key="status" status={task.isExpired ? "expired" : task.status} />, task.status === "open" ? <TaskDeleteAlert key="delete" task={task} /> : <Link key="open" href={`/projects/${task._id}`} className="font-semibold text-[#a63523] underline underline-offset-4">Open project</Link>] }))} />}
+      {totalPages > 1 && (
+        <nav aria-label="Pages" className="flex items-center gap-4 text-sm">
+          {page > 1 && <Link href={`?page=${page - 1}`} className="btn btn-outline">Previous</Link>}
+          <span className="text-muted-ink">Page {page} of {totalPages}</span>
+          {page < totalPages && <Link href={`?page=${page + 1}`} className="btn btn-outline">Next</Link>}
+        </nav>
+      )}
+    </>
   );
 }

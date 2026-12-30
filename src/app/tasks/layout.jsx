@@ -1,11 +1,5 @@
-import Footer from '@/components/shared/Footer'
-import React from 'react'
+import Footer from "@/components/shared/Footer";
 
-export default function TaskPageLAyout({children}) {
-  return (
-      <div>
-          {children}
-          <Footer/>
-    </div>
-  )
+export default function TasksLayout({ children }) {
+  return <>{children}<Footer /></>;
 }

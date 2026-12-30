@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server'
-import { serverMutation } from '@/lib/core/server'
+import { NextResponse } from "next/server";
+import { runAction } from "@/lib/core/server";
 
 export async function POST(request) {
-  const formData = await request.formData();
-  const proposalId = formData.get("proposalId");
-  const session = await serverMutation('/api/payments/checkout', { proposalId });
-  return NextResponse.redirect(session.url, 303)
+  const proposalId = (await request.formData()).get("proposalId");
+  const { data, error } = await runAction("/api/payments/checkout", { proposalId });
+  const target = error ? new URL(`/dashboard/client/proposals?error=${encodeURIComponent(error)}`, request.url) : data.url;
+  return NextResponse.redirect(target, 303);
 }

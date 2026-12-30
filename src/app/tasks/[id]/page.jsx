@@ -1,29 +1,18 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import TaskDetailsClient from "@/components/tasks/TaskDetailsClient";
 import { getTaskById } from "@/lib/api/task";
 
+const loadTask = cache(getTaskById);
 
 export async function generateMetadata({ params }) {
-  const { id } = await params;
-  const task = await getTaskById(id);
-  if (!task) return { title: "Task Not Found | SkillSwap" };
-
-  return {
-    title: `${task.title} | SkillSwap`,
-    description: task.description?.slice(0, 155),
-    openGraph: {
-      title: task.title,
-      description: task.description?.slice(0, 155),
-      type: "website",
-    },
-  };
+  const task = await loadTask((await params).id);
+  if (!task) return { title: "Task not found" };
+  return { title: task.title, description: task.description.slice(0, 155) };
 }
 
 export default async function TaskDetailsPage({ params }) {
-  const { id } = await params;
-    const task = await getTaskById(id);
-    // console.log("task",task);
+  const task = await loadTask((await params).id);
   if (!task) notFound();
-
   return <TaskDetailsClient task={task} />;
 }

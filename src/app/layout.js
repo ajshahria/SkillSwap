@@ -1,52 +1,32 @@
 import "./globals.css";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Navbar from "@/components/shared/Navbar";
-import Footer from "@/components/shared/Footer";
 import { Toaster } from "sonner";
-import { ToastContainer } from "react-toastify";
+import { siteUrl } from "@/lib/site";
+
+const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+
+const description = "Post a small task, hire a freelancer, and release the money only when you approve the work.";
 
 export const metadata = {
-  title: {
-    default: "SkillSwap | Freelance Micro-Task Platform",
-    template: "%s | SkillSwap",
-  },
-
-  description:
-    "Connect with skilled freelancers, post tasks, receive proposals, hire top talent, and manage projects securely in one place.",
-
-  keywords: [
-    "SkillSwap",
-    "Freelance Platform",
-    "Micro Tasks",
-    "Freelancers",
-    "Remote Work",
-    "Task Marketplace",
-    "Hire Freelancers",
-    "Client Dashboard",
-    "Freelancing",
-  ],
-
-  icons: {
-    icon: [{ url: "/favicon.png", type: "image/png", sizes: "128x128" }],
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
-  },
+  metadataBase: new URL(siteUrl),
+  title: { default: "SkillSwap | Freelance micro-task marketplace", template: "%s | SkillSwap" },
+  description,
+  openGraph: { type: "website", siteName: "SkillSwap", description },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: "/favicon.png", apple: "/favicon.png" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className="bg-accent h-full antialiased"
-    >
-      <body className="min-h-full flex flex-col bg-white">
-       <ToastContainer/>
+    <html lang="en" className={`${heading.variable} ${body.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a href="#content" className="sr-only z-[100] rounded-lg bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <Navbar />
-        <Toaster richColors/>
-        <main>
- {children}
-        </main>
-       
-     </body>
+        <Toaster richColors position="top-center" />
+        <div id="content" className="flex-1">{children}</div>
+      </body>
     </html>
   );
 }

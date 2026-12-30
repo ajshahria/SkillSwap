@@ -1,54 +1,24 @@
 import TaskListingContainer from "@/components/tasks/TaskListingContainer";
-import {  getTasks } from "@/lib/api/task";
-
+import { getTasks } from "@/lib/api/task";
 
 export const metadata = {
-  title: "Browse Tasks | SkillSwap",
-  description:
-    "Explore available freelance micro-tasks across Development, Design, Writing, Marketing and more.",
-  keywords: "freelance, tasks, micro-tasks, development, design, writing, marketing",
-  openGraph: {
-    title: "Browse Tasks | SkillSwap",
-    description: "Find the perfect task that matches your skills.",
-    type: "website",
-  },
+  title: "Browse tasks",
+  description: "Open freelance micro-tasks in development, design, writing and marketing.",
 };
 
-
 export default async function BrowseTasksPage({ searchParams }) {
-  const sp = await searchParams;
-
-  const query = new URLSearchParams();
-  if (sp.search) query.set("search", sp.search);
-  if (sp.category) query.set("category", sp.category);
-  if (sp.status) query.set("status", sp.status);
-  if (sp.budget) query.set("budget", sp.budget);
-  if (sp.page) query.set("page", sp.page);
-
+  const params = await searchParams;
+  const read = (key, fallback = "") => (typeof params[key] === "string" ? params[key] : fallback);
   const filters = {
-    search: sp.search || "",
-    category: sp.category || "",
-    status: sp.status || "",
-    budget: sp.budget || "",
-    page: Number(sp.page) || 1,
+    search: read("search"), category: read("category"), budget: read("budget"),
+    status: read("status", "open"), sort: read("sort", "newest"), page: Math.max(1, Number.parseInt(read("page"), 10) || 1),
   };
-
-    const { tasks, total } = await getTasks(query.toString());
-    // console.log("tasks",tasks);
+  const { tasks, total, totalPages } = await getTasks(new URLSearchParams(filters).toString());
 
   return (
-    <main className="min-h-screen" style={{ background: "#faf8f5" }}>
-      <div className="max-w-7xl mx-auto px-4 py-10 ">
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold" style={{ color: "#172554" }}>
-            Browse <span style={{ color: "#c2412d" }}>Tasks</span>
-          </h1>
-          <p className="text-gray-500 text-sm mt-1">
-            Find the perfect task that matches your skills
-          </p>
-        </div>
-        <TaskListingContainer tasks={tasks} total={total} initialFilters={filters} />
-      </div>
+    <main className="mx-auto max-w-7xl px-4 py-10">
+      <h1 className="mb-8 text-3xl font-bold text-ink sm:text-4xl">Find your next task</h1>
+      <TaskListingContainer tasks={tasks} total={total} totalPages={totalPages} filters={filters} />
     </main>
   );
 }

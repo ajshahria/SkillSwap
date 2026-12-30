@@ -1,10 +1,6 @@
-'use server'
-import { serverMutation } from "../core/server"
+"use server";
 
-export const submitProposal = async (proposalData) => {
-    return serverMutation('/api/proposals', proposalData);
-}
+import { runAction } from "../core/server";
 
-export const rejectProposal = async (proposalId) =>
-  serverMutation(`/api/proposals/${proposalId}/reject`, {}, "PATCH");
-
+export const submitProposal = async (data) => runAction("/api/proposals", data);
+export const rejectProposal = async (proposalId) => runAction(`/api/proposals/${encodeURIComponent(proposalId)}/reject`, {}, "PATCH");
