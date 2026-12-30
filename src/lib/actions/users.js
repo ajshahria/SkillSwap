@@ -1,13 +1,6 @@
-"use server"
+"use server";
 
-import { serverMutation } from "../core/server";
+import { runAction } from "../core/server";
 
-export const updateUserBlockStatus = async (id, isBlocked) => {
-  return await serverMutation(
-    `/api/users/${id}/block`,
-    { isBlocked },
-    "PATCH"
-  );
-};
-
-export const updateProfile = async (id, data) => serverMutation(`/api/users/${id}`, data, "PATCH");
+export const updateUserBlockStatus = async (userId, isBlocked) => runAction(`/api/users/${encodeURIComponent(userId)}/block`, { isBlocked }, "PATCH");
+export const updateProfile = async (userId, data) => runAction(`/api/users/${encodeURIComponent(userId)}`, data, "PATCH");

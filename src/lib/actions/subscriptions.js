@@ -1,7 +1,5 @@
-"use server"
+"use server";
 
-import { serverMutation } from "../core/server"
+import { runAction } from "../core/server";
 
-export const createSubscription = async (subsInfo) => {
-    return serverMutation(`/api/subscriptions`, subsInfo)
-}
+export const cancelSubscription = async () => runAction("/api/subscriptions/cancel");

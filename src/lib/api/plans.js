@@ -1,5 +1,4 @@
-import { serverFetch } from "../core/server"
+import { protectedFetch, serverFetch } from "../core/server";
 
-export const getPlanId = async (planId) => {
-    return serverFetch(`/api/plans?plan_id=${planId}`)
-}
+export const getPlans = () => serverFetch("/api/plans");
+export const getMySubscription = () => protectedFetch("/api/subscriptions/me");
